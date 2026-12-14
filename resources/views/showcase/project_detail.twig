@@ -1,0 +1,23 @@
+{% extends 'showcase/base.twig' %}
+{% block title %}{{ project.display_title }} — EXXA · FROM AI TO X{% endblock %}
+{% block og_title %}{{ project.display_title }} — EXXA · FROM AI TO X{% endblock %}
+{% block meta_description %}{{ project.display_summary|truncatechars(160) }}{% endblock %}
+{% block og_description %}{{ project.display_summary|truncatechars(200) }}{% endblock %}
+{% block og_image %}{{ site_url }}{{ static(project.case_meta.world_image) }}{% endblock %}
+{% block extra_styles %}{% if project.slug == 'exxa-biz' %}<link rel="stylesheet" href="{{ static('css/exxa-business.css') }}?v={{ asset_version }}">{% endif %}{% endblock %}
+{% block preload_assets %}
+<link rel="preload" href="{{ static(project.case_meta.world_image) }}" imagesrcset="{{ static(project.case_meta.world_image_mobile) }} 768w, {{ static(project.case_meta.world_image) }} 1536w" imagesizes="100vw" as="image" type="image/webp" fetchpriority="high">
+{% endblock %}
+{% block page_name %}project project-{{ project.slug }}{% endblock %}
+
+{% block content %}
+{% include project.case_meta.template %}
+{% include 'showcase/cases/_navigation.twig' %}
+<footer class="footer footer--compact">
+    <div class="wrap footer__bottom">
+        <p>© {{ year }} EXXA · FROM AI TO X</p>
+        <a href="/{{ lang }}/" aria-label="EXXA · FROM AI TO X"><img src="{{ static('images/brand/exxa-mark-reversed.svg') }}" alt=""></a>
+        <p>{{ t.footer_location }}</p>
+    </div>
+</footer>
+{% endblock %}

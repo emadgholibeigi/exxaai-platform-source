@@ -1,0 +1,78 @@
+<article class="case immersive-case anesthesia-case" style="--accent:{{ project.accent_color }}" data-next-case-url="{% if next_project %}/{{ lang }}/projects/{{ next_project.slug }}/{% endif %}" data-prev-case-url="{% if previous_project %}/{{ lang }}/projects/{{ previous_project.slug }}/{% endif %}">
+    <section class="case-journey case-journey--anesthesia" id="case-journey-{{ project.slug }}" data-case-journey data-journey-slug="{{ project.slug }}" aria-label="{{ project.display_title }}">
+    <div class="case-journey__sticky">
+    <header class="anesthesia-hero">
+        <img class="anesthesia-hero__world" src="{{ static(project.case_meta.world_image) }}" srcset="{{ static(project.case_meta.world_image_mobile) }} 768w, {{ static(project.case_meta.world_image) }} 1536w" sizes="100vw" alt="{{ project.display_title }}" fetchpriority="high">
+        <canvas class="case-webgl" data-three-scene="case" data-three-slug="{{ project.slug }}" data-three-tone="anesthesia" data-three-accent="{{ project.accent_color }}" aria-hidden="true"></canvas>
+        <div class="anesthesia-hero__wash" aria-hidden="true"></div>
+        <div class="anesthesia-hero__vitals" aria-hidden="true">
+            <svg viewBox="0 0 900 110" preserveAspectRatio="none"><path d="M0 62h85l18-30 25 58 24-44 20 16h78l20-18 22 18h92l15-45 24 76 23-50 22 19h92l20-25 22 25h92l18-39 28 71 20-52 26 20h102"/></svg>
+        </div>
+        <div class="wrap anesthesia-hero__content">
+            <a class="experience-back" href="/{{ lang }}/#work">← {{ t.detail_back }}</a>
+            <p class="eyebrow">{{ project.case_meta.signal }}</p>
+            <h1>{{ project.display_title }}</h1>
+            <p>{{ project.display_summary }}</p>
+            <span class="anesthesia-hero__support"><i></i> SPECIALIST IN CONTROL / DECISION SUPPORT</span>
+        </div>
+        <div class="anesthesia-hero__readout" aria-hidden="true"><span>SpO₂ <b>98</b></span><span>EtCO₂ <b>36</b></span><span>MAC <b>0.9</b></span></div>
+    </header>
+    {% include 'showcase/cases/_journey_hud.twig' %}
+    </div>
+    </section>
+
+    <section class="anesthesia-path section" id="case-content" tabindex="-1">
+        <div class="wrap anesthesia-path__head">
+            <span>ONE FLOW / THREE CLINICAL MOMENTS</span>
+            <h2>{{ project.case_meta.blueprint_title }}</h2>
+            <p>{{ project.case_meta.blueprint_body }}</p>
+        </div>
+        <div class="wrap anesthesia-path__rooms">
+            {% for stat in project.case_meta.stats %}
+            <article class="reveal">
+                <span>{{ loop.index|stringformat('02d') }}</span>
+                <div class="anesthesia-path__wave" aria-hidden="true"><i></i><i></i><i></i></div>
+                <strong>{{ stat.value }}</strong>
+                <h3>{{ stat.label }}</h3>
+                <p>{{ stat.detail }}</p>
+            </article>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="anesthesia-airway">
+        <div class="anesthesia-airway__visual">
+            <img src="{{ static(project.case_meta.secondary_image) }}" alt="{{ project.case_meta.visual_title }}" loading="lazy">
+            <div class="anesthesia-airway__pulse" aria-hidden="true"></div>
+        </div>
+        <div class="anesthesia-airway__copy">
+            <p class="eyebrow">AIRWAY / VENTILATION / VITALS</p>
+            <h2>{{ project.case_meta.visual_title }}</h2>
+            <p>{{ project.case_meta.visual_body }}</p>
+        </div>
+    </section>
+
+    <section class="anesthesia-story section">
+        <div class="wrap anesthesia-story__grid">
+            <aside>
+                <span>CLINICAL POSITION</span>
+                <blockquote>{{ project.case_meta.takeaway }}</blockquote>
+                <p>ASSISTIVE · REVIEWABLE · HUMAN-LED</p>
+            </aside>
+            <div>
+                <p>{{ project.display_description|linebreaksbr }}</p>
+                {% include 'showcase/cases/_stack.twig' %}
+            </div>
+        </div>
+    </section>
+
+    <section class="anesthesia-system section">
+        <div class="wrap anesthesia-system__head"><span>ANESTHESIA / WORKFLOW LAYERS</span><h2>{{ project.case_meta.takeaway }}</h2></div>
+        <div class="wrap anesthesia-system__cards">
+            {% for item in project.case_meta.capabilities %}
+            <article class="reveal"><span>{{ loop.index|stringformat('02d') }}</span><i aria-hidden="true"></i><h3>{{ item.title }}</h3><p>{{ item.body }}</p></article>
+            {% endfor %}
+        </div>
+    </section>
+    {% include 'showcase/cases/_next.twig' %}
+</article>

@@ -1,0 +1,26 @@
+<article class="case immersive-case experience-default" style="--accent:{{ project.accent_color }}" data-next-case-url="{% if next_project %}/{{ lang }}/projects/{{ next_project.slug }}/{% endif %}" data-prev-case-url="{% if previous_project %}/{{ lang }}/projects/{{ previous_project.slug }}/{% endif %}">
+    <section class="case-journey case-journey--default" id="case-journey-{{ project.slug }}" data-case-journey data-journey-slug="{{ project.slug }}" aria-label="{{ project.display_title }}">
+    <div class="case-journey__sticky">
+    <header class="default-case-hero">
+        <img src="{{ static(project.case_meta.world_image) }}" srcset="{{ static(project.case_meta.world_image_mobile) }} 768w, {{ static(project.case_meta.world_image) }} 1536w" sizes="100vw" alt="{{ project.display_title }}" fetchpriority="high">
+        <canvas class="case-webgl" data-three-scene="case" data-three-slug="{{ project.slug }}" data-three-tone="{{ project.case_meta.tone }}" data-three-accent="{{ project.accent_color }}" aria-hidden="true"></canvas>
+        <div class="wrap">
+            <a class="experience-back" href="/{{ lang }}/#work">← {{ t.detail_back }}</a>
+            <p class="eyebrow">{{ project.display_kicker }}</p>
+            <h1>{{ project.display_title }}</h1>
+            <p>{{ project.display_summary }}</p>
+        </div>
+    </header>
+    {% include 'showcase/cases/_journey_hud.twig' %}
+    </div>
+    </section>
+    <section class="default-case-story section" id="case-content" tabindex="-1">
+        <div class="wrap">
+            <h2>{{ project.case_meta.blueprint_title|default(project.display_title) }}</h2>
+            <p>{{ project.display_description|linebreaksbr }}</p>
+            {% include 'showcase/cases/_stack.twig' %}
+        </div>
+    </section>
+    {% include 'showcase/cases/_media.twig' %}
+    {% include 'showcase/cases/_next.twig' %}
+</article>

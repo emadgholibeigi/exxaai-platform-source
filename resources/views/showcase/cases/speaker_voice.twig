@@ -1,0 +1,57 @@
+<article class="case immersive-case voice-case" style="--accent:{{ project.accent_color }}" data-next-case-url="{% if next_project %}/{{ lang }}/projects/{{ next_project.slug }}/{% endif %}" data-prev-case-url="{% if previous_project %}/{{ lang }}/projects/{{ previous_project.slug }}/{% endif %}">
+    <section class="case-journey case-journey--voice" id="case-journey-{{ project.slug }}" data-case-journey data-journey-slug="{{ project.slug }}" aria-label="{{ project.display_title }}">
+    <div class="case-journey__sticky">
+    <header class="voice-hero">
+        <img src="{{ static(project.case_meta.world_image) }}" srcset="{{ static(project.case_meta.world_image_mobile) }} 768w, {{ static(project.case_meta.world_image) }} 1536w" sizes="100vw" alt="" class="voice-hero__world" fetchpriority="high">
+        <canvas class="case-webgl" data-three-scene="case" data-three-slug="{{ project.slug }}" data-three-tone="voice" data-three-accent="{{ project.accent_color }}" aria-hidden="true"></canvas>
+        <div class="voice-hero__spectrum" aria-hidden="true">
+            {% for word in project.case_meta.ambient %}<i style="--i:{{ loop.index }}"></i><i style="--i:{{ loop.index|add(5) }}"></i>{% endfor %}
+        </div>
+        <div class="wrap voice-hero__content">
+            <a class="experience-back" href="/{{ lang }}/#work">← {{ t.detail_back }}</a>
+            <p class="eyebrow">{{ project.case_meta.signal }}</p>
+            <h1>{{ project.display_title }}</h1>
+            <p>{{ project.display_summary }}</p>
+            <span class="voice-hero__listen"><i></i> VOICEPRINT / ISOLATING</span>
+        </div>
+        <div class="voice-hero__wave" aria-hidden="true"><svg viewBox="0 0 1600 180" preserveAspectRatio="none"><path d="M0 90C80 90 88 20 150 90s90 58 142 0 90-64 142 0 88 88 148 0 88-42 140 0 84 66 140 0 82-80 142 0 90 50 142 0 92-65 148 0 90 40 138 0 88-44 140 0 88 50 140 0 90-70 140 0H1600"/></svg></div>
+    </header>
+    {% include 'showcase/cases/_journey_hud.twig' %}
+    </div>
+    </section>
+
+    <section class="voice-fingerprint section" id="case-content" tabindex="-1">
+        <div class="wrap voice-fingerprint__head">
+            <div><p class="eyebrow">NOISE → EMBEDDING → IDENTITY</p><h2>{{ project.case_meta.blueprint_title }}</h2></div>
+            <p>{{ project.case_meta.blueprint_body }}</p>
+        </div>
+        <div class="voice-fingerprint__tunnel wrap reveal" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><span>VOX</span>
+        </div>
+    </section>
+
+    <section class="voice-story">
+        <div class="wrap voice-story__grid">
+            <aside><span>CHANNEL / PHONE</span><strong>8 kHz</strong><i></i></aside>
+            <div>
+                <h2>{{ project.case_meta.takeaway }}</h2>
+                <p>{{ project.display_description|linebreaksbr }}</p>
+                {% include 'showcase/cases/_stack.twig' %}
+            </div>
+        </div>
+    </section>
+
+    <section class="voice-bands section">
+        <div class="wrap voice-bands__stats">
+            {% for stat in project.case_meta.stats %}
+            <article class="reveal"><span>{{ loop.index|stringformat('02d') }}</span><strong>{{ stat.value }}</strong><h2>{{ stat.label }}</h2><p>{{ stat.detail }}</p><i aria-hidden="true"></i></article>
+            {% endfor %}
+        </div>
+        <div class="wrap voice-bands__methods">
+            {% for item in project.case_meta.capabilities %}
+            <article class="reveal"><span>{{ loop.index|stringformat('02d') }}</span><h3>{{ item.title }}</h3><p>{{ item.body }}</p></article>
+            {% endfor %}
+        </div>
+    </section>
+    {% include 'showcase/cases/_next.twig' %}
+</article>

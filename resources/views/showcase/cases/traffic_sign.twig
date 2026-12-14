@@ -1,0 +1,89 @@
+<article class="case immersive-case road-case" style="--accent:{{ project.accent_color }}" data-next-case-url="{% if next_project %}/{{ lang }}/projects/{{ next_project.slug }}/{% endif %}" data-prev-case-url="{% if previous_project %}/{{ lang }}/projects/{{ previous_project.slug }}/{% endif %}">
+    <section class="case-journey case-journey--road" id="case-journey-{{ project.slug }}" data-case-journey data-journey-slug="{{ project.slug }}" aria-label="{{ project.display_title }}">
+    <div class="case-journey__sticky">
+    <header class="road-hero">
+        <img class="road-hero__world" src="{{ static(project.case_meta.world_image) }}" srcset="{{ static(project.case_meta.world_image_mobile) }} 768w, {{ static(project.case_meta.world_image) }} 1536w" sizes="100vw" alt="{{ project.display_title }}" fetchpriority="high">
+        <canvas class="case-webgl" data-three-scene="case" data-three-slug="{{ project.slug }}" data-three-tone="adas" data-three-accent="{{ project.accent_color }}" aria-hidden="true"></canvas>
+        <div class="road-hero__weather" aria-hidden="true"></div>
+        <div class="road-hero__lanes" aria-hidden="true"><i></i><i></i><span></span></div>
+        <div class="road-hero__hud" aria-hidden="true">
+            <span>ADAS / CAM 01</span><span>62 KM/H</span><span>REC ●</span>
+        </div>
+        <div class="wrap road-hero__content">
+            <a class="experience-back" href="/{{ lang }}/#work">← {{ t.detail_back }}</a>
+            <p class="eyebrow">{{ project.case_meta.signal }}</p>
+            <h1>{{ project.display_title }}</h1>
+            <p>{{ project.display_summary }}</p>
+            <div class="road-hero__chips" aria-label="{{ project.display_title }}">
+                {% for word in project.case_meta.ambient %}<span>{{ word }}</span>{% endfor %}
+            </div>
+        </div>
+        <span class="road-hero__distance" aria-hidden="true">000.0 → 640.8 M</span>
+    </header>
+    {% include 'showcase/cases/_journey_hud.twig' %}
+    </div>
+    </section>
+
+    <section class="road-drive" id="case-content" tabindex="-1">
+        <div class="road-drive__sticky wrap">
+            <div class="road-drive__screen reveal">
+                {% if project.preview_video %}
+                <a class="road-drive__video-launch" href="{{ project.preview_video.url }}" target="_blank" rel="noopener" aria-label="{{ project.display_title }} — play video">
+                    <img src="{{ static(project.case_meta.world_image) }}" srcset="{{ static(project.case_meta.world_image_mobile) }} 768w, {{ static(project.case_meta.world_image) }} 1536w" sizes="(max-width: 760px) 88vw, 62vw" alt="" loading="lazy" decoding="async">
+                    <span><i aria-hidden="true">▶</i> PLAY PROJECT FILM</span>
+                </a>
+                {% else %}
+                <img src="{{ static(project.case_meta.world_image) }}" alt="{{ project.display_title }}" loading="lazy">
+                {% endif %}
+                <div class="road-drive__boxes" aria-hidden="true"><i></i><i></i><i></i><span>98.4%</span></div>
+                <div class="road-drive__scan" aria-hidden="true"></div>
+            </div>
+            <div class="road-drive__copy">
+                <span>PERCEPTION / LIVE</span>
+                <h2>{{ project.case_meta.blueprint_title }}</h2>
+                <p>{{ project.case_meta.blueprint_body }}</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="road-proof section">
+        <div class="wrap road-proof__grid">
+            {% for stat in project.case_meta.stats %}
+            <article class="road-sign-card reveal">
+                <span>{{ loop.index|stringformat('02d') }}</span>
+                <strong>{{ stat.value }}</strong>
+                <h2>{{ stat.label }}</h2>
+                <p>{{ stat.detail }}</p>
+            </article>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="road-story section">
+        <div class="wrap road-story__grid">
+            <div>
+                <p class="eyebrow">{{ t.detail_challenge }}</p>
+                <h2>{{ project.case_meta.takeaway }}</h2>
+            </div>
+            <div>
+                <p class="road-story__body">{{ project.display_description|linebreaksbr }}</p>
+                {% include 'showcase/cases/_stack.twig' %}
+            </div>
+        </div>
+        <div class="road-story__route" aria-hidden="true"><i></i><span>CNN</span><span>ATTENTION</span><span>ADAS</span></div>
+    </section>
+
+    <section class="road-system section">
+        <div class="wrap road-system__head"><span>TSR / SYSTEM MAP</span><h2>{{ project.case_meta.visual_title }}</h2></div>
+        <div class="wrap road-system__rail">
+            {% for item in project.case_meta.capabilities %}
+            <article class="reveal"><span>{{ loop.index|stringformat('02d') }}</span><h3>{{ item.title }}</h3><p>{{ item.body }}</p></article>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="wrap road-media-section section">
+        {% include 'showcase/cases/_media.twig' %}
+    </section>
+    {% include 'showcase/cases/_next.twig' %}
+</article>

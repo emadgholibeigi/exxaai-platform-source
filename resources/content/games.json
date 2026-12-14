@@ -1,0 +1,26 @@
+[
+  {
+    "folder": "rango",
+    "slug": "rango",
+    "title_fa": "رنگو",
+    "title_en": "Rango",
+    "kicker_fa": "بازی گروهی رنگ و حافظه",
+    "kicker_en": "A group game of color and memory",
+    "description_fa": "رنگو یک بازی فارسی و آفلاین برای دورهمی است؛ تجربه‌ای کوتاه و پرانرژی که حافظهٔ دیداری، تمرکز و رقابت دوستانه را در کنار هم قرار می‌دهد.",
+    "description_en": "Rango is a Persian, offline party game: a quick, energetic experience that brings visual memory, focus, and friendly competition together.",
+    "platform_fa": "اندروید",
+    "platform_en": "Android",
+    "features_fa": [
+      "مناسب بازی انفرادی یا گروه‌های ۲ تا ۱۵ نفره",
+      "رابط فارسی و قابل استفاده بدون اتصال اینترنت",
+      "دورهای کوتاه با نمایش نتیجه و رتبه‌بندی"
+    ],
+    "features_en": [
+      "Designed for solo play or groups of 2–15",
+      "Persian interface and fully offline play",
+      "Short rounds with results and a final leaderboard"
+    ],
+    "image": "images/games/rango-icon-512.png",
+    "store_url": "https://cafebazaar.ir/app/ir.exxastudio.color_game"
+  }
+]

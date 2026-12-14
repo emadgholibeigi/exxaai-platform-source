@@ -1,0 +1,9 @@
+{% if next_project %}
+<a class="experience-next experience-next--{{ project.case_meta.tone }}" href="/{{ lang }}/projects/{{ next_project.slug }}/" style="--next-accent:{{ next_project.accent_color }}">
+    <img src="{{ static(next_project.case_meta.world_image) }}" srcset="{{ static(next_project.case_meta.world_image_mobile) }} 768w, {{ static(next_project.case_meta.world_image) }} 1536w" sizes="100vw" alt="" loading="lazy" decoding="async">
+    <span class="experience-next__shade" aria-hidden="true"></span>
+    <span class="experience-next__label">{{ t.detail_next }} · {{ next_project.order|add(1)|stringformat('02d') }}</span>
+    <strong>{{ next_project.display_title }}</strong>
+    <i aria-hidden="true">↗</i>
+</a>
+{% endif %}

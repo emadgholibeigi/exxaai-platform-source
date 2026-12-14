@@ -1,0 +1,22 @@
+{% if previous_project or next_project %}
+<nav class="case-direction-nav" aria-label="{{ t.nav_work }}" data-case-direction-nav>
+    {% if previous_project %}
+    <a class="case-direction-nav__link case-direction-nav__link--previous" data-case-prev rel="prev" href="/{{ lang }}/projects/{{ previous_project.slug }}/" style="--case-nav-accent:{{ previous_project.accent_color }}" aria-label="{{ t.prev }}: {{ previous_project.display_title }}" title="{{ t.prev }}: {{ previous_project.display_title }}">
+        <span class="case-direction-nav__icon" aria-hidden="true">{% if lang == 'fa' %}→{% else %}←{% endif %}</span>
+        <span class="case-direction-nav__copy">
+            <small>{{ t.prev }} · {{ previous_project.order|add(1)|stringformat('02d') }}</small>
+            <strong>{{ previous_project.display_title }}</strong>
+        </span>
+    </a>
+    {% endif %}
+    {% if next_project %}
+    <a class="case-direction-nav__link case-direction-nav__link--next" data-case-next rel="next" href="/{{ lang }}/projects/{{ next_project.slug }}/" style="--case-nav-accent:{{ next_project.accent_color }}" aria-label="{{ t.next }}: {{ next_project.display_title }}" title="{{ t.next }}: {{ next_project.display_title }}">
+        <span class="case-direction-nav__copy">
+            <small>{{ t.next }} · {{ next_project.order|add(1)|stringformat('02d') }}</small>
+            <strong>{{ next_project.display_title }}</strong>
+        </span>
+        <span class="case-direction-nav__icon" aria-hidden="true">{% if lang == 'fa' %}←{% else %}→{% endif %}</span>
+    </a>
+    {% endif %}
+</nav>
+{% endif %}

@@ -1,0 +1,9 @@
+@extends('admin.layout')
+@section('title','پروفایل بنیان‌گذار')
+@section('content')
+<div class="page-heading"><div><h1>بنیان‌گذار</h1><p>نام، معرفی و تصویر نمایش‌داده‌شده در صفحهٔ اصلی.</p></div></div>
+<form method="post" enctype="multipart/form-data" class="edit-form">@csrf
+<section class="panel form-panel"><h2>هویت و معرفی</h2><div class="field-grid">@foreach(['fa'=>'فارسی','en'=>'انگلیسی'] as $lang=>$label)<div class="language-column"><span class="language-label">{{ $label }}</span><x-admin-field name="name_{{ $lang }}" label="نام" :value="$founder->{'name_'.$lang}" dir="{{ $lang==='en'?'ltr':'rtl' }}" required maxlength="120" /><x-admin-field name="role_{{ $lang }}" label="سمت" :value="$founder->{'role_'.$lang}" dir="{{ $lang==='en'?'ltr':'rtl' }}" required maxlength="120" /><x-admin-field name="bio_{{ $lang }}" label="معرفی" :value="$founder->{'bio_'.$lang}" type="textarea" rows="9" dir="{{ $lang==='en'?'ltr':'rtl' }}" required maxlength="20000" /><x-admin-field name="quote_{{ $lang }}" label="نقل‌قول" :value="$founder->{'quote_'.$lang}" dir="{{ $lang==='en'?'ltr':'rtl' }}" maxlength="280" /></div>@endforeach</div></section>
+<section class="panel form-panel"><h2>تصویر و ارتباط</h2><div class="field-grid"><x-admin-upload name="portrait" label="تصویر پروفایل" :value="$founder->portrait" /><div><x-admin-field name="email" label="ایمیل" type="email" :value="$founder->email" dir="ltr" /><x-admin-field name="linkedin_url" label="LinkedIn" type="url" :value="$founder->linkedin_url" dir="ltr" /></div></div><label class="check"><input type="hidden" name="is_active" value="0"><input type="checkbox" name="is_active" value="1" @checked(old('is_active',$founder->is_active??true))>نمایش پروفایل در سایت</label></section>
+<div class="sticky-save"><button class="button">ذخیره پروفایل</button></div></form>
+@endsection

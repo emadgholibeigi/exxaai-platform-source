@@ -1,0 +1,35 @@
+<article class="case immersive-case business-case" style="--accent:{{ project.accent_color }}">
+    <section class="business-case-hero" aria-labelledby="business-case-title">
+        <img src="{{ static(project.case_meta.world_image) }}" alt="" fetchpriority="high">
+        <div class="business-case-hero__shade" aria-hidden="true"></div>
+        <div class="wrap business-case-hero__copy">
+            <a class="experience-back" href="/{{ lang }}/#work">← {{ t.detail_back }}</a>
+            <p class="eyebrow">{{ project.display_kicker }}</p>
+            <h1 id="business-case-title">{{ project.display_title }}</h1>
+            <p>{{ project.display_summary }}</p>
+            <a class="business-case-hero__contact" href="/{{ lang }}/#contact">{% if lang == 'fa' %}آشنایی با محصول{% else %}Discover the product{% endif %}<span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="business-case-hero__mark" aria-hidden="true"><span>EXXA</span><b>BIZ</b></div>
+    </section>
+
+    <section class="business-case-story section" aria-labelledby="business-case-story-title">
+        <div class="wrap">
+            <div class="section-label"><span>01</span><p>{% if lang == 'fa' %}نگاه محصول{% else %}PRODUCT FOCUS{% endif %}</p></div>
+            <div class="business-case-story__intro">
+                <h2 class="display-title" id="business-case-story-title">{{ project.case_meta.blueprint_title }}</h2>
+                <p>{{ project.display_description|linebreaksbr }}</p>
+            </div>
+            <div class="business-capabilities">
+                {% for capability in project.case_meta.capabilities %}
+                <article class="business-capability">
+                    <span>{{ loop.index|stringformat('02d') }}</span>
+                    <i aria-hidden="true"></i>
+                    <h3>{{ capability.title }}</h3>
+                    <p>{{ capability.body }}</p>
+                </article>
+                {% endfor %}
+            </div>
+            <a class="business-case-story__cta" href="/{{ lang }}/#contact"><span>{% if lang == 'fa' %}برای آشنایی بیشتر با EXXA BIZ با ما در ارتباط باشید{% else %}Get in touch to learn more about EXXA BIZ{% endif %}</span><b aria-hidden="true">↗</b></a>
+        </div>
+    </section>
+</article>

@@ -1,0 +1,64 @@
+<article class="case immersive-case access-case" style="--accent:{{ project.accent_color }}" data-next-case-url="{% if next_project %}/{{ lang }}/projects/{{ next_project.slug }}/{% endif %}" data-prev-case-url="{% if previous_project %}/{{ lang }}/projects/{{ previous_project.slug }}/{% endif %}">
+    <section class="case-journey case-journey--access" id="case-journey-{{ project.slug }}" data-case-journey data-journey-slug="{{ project.slug }}" aria-label="{{ project.display_title }}">
+    <div class="case-journey__sticky">
+    <header class="access-hero">
+        <img src="{{ static(project.case_meta.world_image) }}" srcset="{{ static(project.case_meta.world_image_mobile) }} 768w, {{ static(project.case_meta.world_image) }} 1536w" sizes="100vw" alt="{{ project.display_title }}" class="access-hero__world" fetchpriority="high">
+        <canvas class="case-webgl" data-three-scene="case" data-three-slug="{{ project.slug }}" data-three-tone="access" data-three-accent="{{ project.accent_color }}" aria-hidden="true"></canvas>
+        <div class="access-hero__gates" aria-hidden="true"><i></i><i></i><i></i><span></span></div>
+        <div class="access-hero__scan" aria-hidden="true"></div>
+        <div class="wrap access-hero__content">
+            <a class="experience-back" href="/{{ lang }}/#work">← {{ t.detail_back }}</a>
+            <p class="eyebrow">{{ project.case_meta.signal }}</p>
+            <h1>{{ project.display_title }}</h1>
+            <p>{{ project.display_summary }}</p>
+        </div>
+        <div class="access-hero__identity" aria-hidden="true">
+            <span>EXXA / ID</span><i></i><b>FACE</b><em>ACCESS GRANTED</em>
+        </div>
+    </header>
+    {% include 'showcase/cases/_journey_hud.twig' %}
+    </div>
+    </section>
+
+    <section class="access-ledger section" id="case-content" tabindex="-1">
+        <div class="wrap access-ledger__head">
+            <div><p class="eyebrow">IDENTITY / TIME / PERMISSION</p><h2>{{ project.case_meta.blueprint_title }}</h2></div>
+            <p>{{ project.case_meta.blueprint_body }}</p>
+        </div>
+        <div class="wrap access-ledger__table reveal" role="presentation">
+            <header><span>EVENT</span><span>IDENTITY</span><span>TIME</span><span>STATE</span></header>
+            <div><span>ENTRY / 01</span><span>FACE MATCH</span><span>08:01</span><b>ALLOWED</b></div>
+            <div><span>ZONE / 02</span><span>PERMISSION</span><span>11:34</span><b>VERIFIED</b></div>
+            <div><span>EXIT / 03</span><span>FACE MATCH</span><span>17:08</span><b>RECORDED</b></div>
+            <i aria-hidden="true"></i>
+        </div>
+    </section>
+
+    <section class="access-story">
+        <div class="wrap access-story__grid">
+            <aside><span>01</span><strong>MINUTE</strong><p>{{ project.case_meta.takeaway }}</p></aside>
+            <div>
+                <p>{{ project.display_description|linebreaksbr }}</p>
+                {% include 'showcase/cases/_stack.twig' %}
+            </div>
+        </div>
+    </section>
+
+    <section class="access-proof section">
+        <div class="wrap access-proof__gates">
+            {% for stat in project.case_meta.stats %}
+            <article class="reveal"><i aria-hidden="true"></i><span>{{ loop.index|stringformat('02d') }}</span><strong>{{ stat.value }}</strong><h2>{{ stat.label }}</h2><p>{{ stat.detail }}</p></article>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="access-zones section">
+        <div class="wrap access-zones__head"><span>CONTROL / ZONES</span><h2>{{ project.case_meta.visual_title }}</h2></div>
+        <div class="wrap access-zones__grid">
+            {% for item in project.case_meta.capabilities %}
+            <article class="reveal"><span>ZONE {{ loop.index|stringformat('02d') }}</span><h3>{{ item.title }}</h3><p>{{ item.body }}</p></article>
+            {% endfor %}
+        </div>
+    </section>
+    {% include 'showcase/cases/_next.twig' %}
+</article>

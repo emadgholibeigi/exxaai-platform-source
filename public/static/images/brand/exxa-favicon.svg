@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="EXXA">
+  <defs>
+    <linearGradient id="a" x1="10" y1="10" x2="54" y2="54" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset="1" stop-color="#73F3AA"/></linearGradient>
+    <linearGradient id="b" x1="54" y1="10" x2="10" y2="54" gradientUnits="userSpaceOnUse"><stop stop-color="#A88CFF"/><stop offset="1" stop-color="#61D8FF"/></linearGradient>
+    <mask id="cut"><rect width="64" height="64" fill="white"/><path d="M32 23 41 32 32 41 23 32Z" fill="black"/></mask>
+  </defs>
+  <rect width="64" height="64" rx="18" fill="#06070A"/>
+  <g mask="url(#cut)"><path d="M8 8h17l31 31v17H39L8 25V8Z" fill="url(#a)"/><path d="M39 8h17v17L25 56H8V39L39 8Z" fill="url(#b)"/></g>
+  <path d="M32 23 41 32 32 41 23 32Z" fill="none" stroke="#DFFFF0" stroke-opacity=".66"/>
+</svg>

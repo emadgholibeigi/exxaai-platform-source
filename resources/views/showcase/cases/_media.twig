@@ -1,0 +1,17 @@
+{% if media_items %}
+<div class="experience-media" aria-label="{{ project.display_title }}">
+    {% for item in media_items %}
+    <figure class="experience-media__item{% if loop.index|divisibleby(3) %} experience-media__item--wide{% endif %} reveal">
+        {% if item.video %}
+        <a class="experience-media__video-launch" href="{{ item.video.url }}" target="_blank" rel="noopener" aria-label="{{ item.display_caption|default(project.display_title) }} — play video">
+            <img src="{{ static(project.case_meta.world_image) }}" srcset="{{ static(project.case_meta.world_image_mobile) }} 768w, {{ static(project.case_meta.world_image) }} 1536w" sizes="(max-width: 760px) 88vw, 50vw" alt="" loading="lazy" decoding="async">
+            <span><i aria-hidden="true">▶</i> PLAY PROJECT FILM</span>
+        </a>
+        {% elseif item.image %}
+        <img src="{{ item.image.url }}" alt="{{ item.display_caption|default(project.display_title) }}" loading="lazy">
+        {% endif %}
+        {% if item.display_caption %}<figcaption><span>{{ loop.index|stringformat('02d') }}</span>{{ item.display_caption }}</figcaption>{% endif %}
+    </figure>
+    {% endfor %}
+</div>
+{% endif %}

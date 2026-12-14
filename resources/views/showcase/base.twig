@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="{{ lang }}" dir="{{ direction }}" class="no-js">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#07060a">
+    <meta name="description" content="{% block meta_description %}{% if lang == 'fa' %}اکسا؛ تیم طراحی و توسعه هوش مصنوعی، بینایی ماشین، رباتیک و محصولات دیجیتال از ایده تا اجرا.{% else %}EXXA is an AI product studio building computer vision, robotics, and digital products from strategy through delivery.{% endif %}{% endblock %}">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <meta name="application-name" content="EXXA · FROM AI TO X">
+    <meta property="og:title" content="{% block og_title %}{% if lang == 'fa' %}اکسا | طراحی و توسعه محصولات هوش مصنوعی{% else %}EXXA | AI Product Design & Development{% endif %}{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}{% if lang == 'fa' %}استراتژی، طراحی و مهندسی هوش مصنوعی برای تبدیل مسئله‌های پیچیده به محصول واقعی.{% else %}Strategy, design, and AI engineering that turn complex problems into real products.{% endif %}{% endblock %}">
+    <meta property="og:image" content="{% block og_image %}{{ site_url }}{{ static('images/journey/cosmos.webp') }}{% endblock %}">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="{% if lang == 'fa' %}fa_IR{% else %}en_US{% endif %}">
+    <meta property="og:locale:alternate" content="{% if lang == 'fa' %}en_US{% else %}fa_IR{% endif %}">
+    <meta property="og:site_name" content="EXXA">
+    <meta property="og:url" content="{{ site_url }}{{ request.path }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="{{ site_url }}{{ request.path }}">
+    {% if project %}
+    <link rel="alternate" hreflang="fa" href="{{ site_url }}/fa/projects/{{ project.slug }}/">
+    <link rel="alternate" hreflang="en" href="{{ site_url }}/en/projects/{{ project.slug }}/">
+    <link rel="alternate" hreflang="x-default" href="{{ site_url }}/en/projects/{{ project.slug }}/">
+    {% elseif games_page %}
+    <link rel="alternate" hreflang="fa" href="{{ site_url }}/exxagames">
+    <link rel="alternate" hreflang="en" href="{{ site_url }}/en/exxagames/">
+    <link rel="alternate" hreflang="x-default" href="{{ site_url }}/en/exxagames/">
+    {% else %}
+    <link rel="alternate" hreflang="fa" href="{{ site_url }}/fa/">
+    <link rel="alternate" hreflang="en" href="{{ site_url }}/en/">
+    <link rel="alternate" hreflang="x-default" href="{{ site_url }}/en/">
+    {% endif %}
+    <script type="application/ld+json" nonce="{{ csp_nonce }}">{{ jsonld(structured_data) }}</script>
+    <title>{% block title %}{% if lang == 'fa' %}اکسا | طراحی و توسعه محصولات هوش مصنوعی{% else %}EXXA | AI Product Design & Development{% endif %}{% endblock %}</title>
+    <link rel="icon" href="{{ static('images/brand/exxa-favicon.svg') }}" type="image/svg+xml">
+    {% block preload_assets %}
+    <link rel="preload" href="{{ static('images/journey/cosmos.webp') }}" imagesrcset="{{ static('images/journey/mobile/cosmos.webp') }} 768w, {{ static('images/journey/cosmos.webp') }} 1536w" imagesizes="100vw" as="image" type="image/webp" fetchpriority="high">
+    {% endblock %}
+    {% if lang == 'fa' %}
+    <link rel="preload" href="{{ static('fonts/vazirmatn-arabic-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+    {% else %}
+    <link rel="preload" href="{{ static('fonts/manrope-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+    {% endif %}
+    <link rel="stylesheet" href="{{ static('css/exxa.css') }}?v={{ asset_version }}">
+    <link rel="stylesheet" href="{{ static('css/exxa-immersive.css') }}?v={{ asset_version }}">
+    {% block extra_styles %}{% endblock %}
+    <script type="importmap" nonce="{{ csp_nonce }}">
+    {
+        "imports": {
+            "three": "{{ static('js/vendor/three.module.min.js') }}",
+            "three/addons/": "{{ static('js/vendor/addons/') }}"
+        }
+    }
+    </script>
+    <script nonce="{{ csp_nonce }}">document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+</head>
+<body class="page-{% block page_name %}home{% endblock %}" data-lang="{{ lang }}">
+    <a class="skip-link" href="#main">{{ t.skip }}</a>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="cursor-dot" aria-hidden="true"></div>
+    <div class="cursor-orbit" aria-hidden="true"><span></span></div>
+
+    <div class="loader" aria-hidden="true">
+        <img class="loader__logo" src="{{ static('images/exxa-mark.svg') }}" alt="">
+        <p aria-label="FROM AI TO X">FROM AI TO <b>X</b></p>
+        <div class="loader__line"><i></i></div>
+    </div>
+
+    <header class="site-header" data-header>
+        <a class="brand magnetic" href="/{{ lang }}/" aria-label="EXXA home">
+            <img class="brand__lockup" src="{{ static('images/brand/exxa-wordmark.svg') }}" alt="" aria-hidden="true">
+            <span class="brand__signal" aria-hidden="true"></span>
+        </a>
+        <nav class="desktop-nav" aria-label="Main navigation">
+            <a href="/{{ lang }}/#work">{{ t.nav_work }}</a>
+            <a href="{% if lang == 'fa' %}/exxagames{% else %}/en/exxagames/{% endif %}">{{ t.nav_games }}</a>
+            <a href="/{{ lang }}/#about">{{ t.nav_about }}</a>
+            <a href="/{{ lang }}/#founder">{{ t.nav_ceo }}</a>
+        </nav>
+        <div class="header-actions">
+            <a class="lang-switch" href="{% if project %}/{{ other_lang }}/projects/{{ project.slug }}/{% elseif games_page and lang == 'fa' %}/en/exxagames/{% elseif games_page %}/exxagames{% else %}/{{ other_lang }}/{% endif %}" aria-label="{{ t.language_label }}">{{ t.lang_name }}</a>
+            <a class="header-cta magnetic" href="/{{ lang }}/#contact"><span>{{ t.nav_contact }}</span><i aria-hidden="true">↗</i></a>
+            <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" data-menu-toggle><i></i><i></i></button>
+        </div>
+    </header>
+
+    <div class="mobile-menu" data-mobile-menu aria-hidden="true">
+        <a href="/{{ lang }}/#work"><span>01</span>{{ t.nav_work }}</a>
+        <a href="{% if lang == 'fa' %}/exxagames{% else %}/en/exxagames/{% endif %}"><span>02</span>{{ t.nav_games }}</a>
+        <a href="/{{ lang }}/#about"><span>03</span>{{ t.nav_about }}</a>
+        <a href="/{{ lang }}/#founder"><span>04</span>{{ t.nav_ceo }}</a>
+        <a href="/{{ lang }}/#contact"><span>05</span>{{ t.nav_contact }}</a>
+        <small>EXXA · FROM AI TO X</small>
+    </div>
+
+    {% if messages %}
+    <div class="toast-stack" aria-live="polite">
+        {% for message in messages %}<div class="toast toast--{{ message.tags }}">{{ message.message }}</div>{% endfor %}
+    </div>
+    {% endif %}
+
+    <main id="main">
+        {% block content %}{% endblock %}
+    </main>
+
+    <script type="module" nonce="{{ csp_nonce }}">
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData) {
+            import('{{ static('js/exxa-three.js') }}?v={{ asset_version }}');
+        }
+    </script>
+    <script src="{{ static('js/exxa.js') }}?v={{ asset_version }}" defer></script>
+</body>
+</html>

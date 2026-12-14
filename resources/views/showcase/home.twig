@@ -1,0 +1,283 @@
+{% extends 'showcase/base.twig' %}
+{% block title %}{% if lang == 'fa' %}اکسا | هوش مصنوعی و محصولات دیجیتال{% else %}EXXA | AI and Digital Product Studio{% endif %}{% endblock %}
+{% block og_title %}{% if lang == 'fa' %}اکسا | از هوش مصنوعی تا محصول{% else %}EXXA | From AI to Digital Products{% endif %}{% endblock %}
+{% block page_name %}home{% endblock %}
+
+{% block content %}
+<section class="journey" id="top" data-exxa-journey aria-labelledby="hero-title">
+    <div class="journey__sticky">
+        <div class="journey__backdrops" aria-hidden="true">
+            <img class="journey__backdrop journey__backdrop--cosmos is-active" data-journey-backdrop="0" src="{{ static('images/journey/cosmos.webp') }}" srcset="{{ static('images/journey/mobile/cosmos.webp') }} 768w, {{ static('images/journey/cosmos.webp') }} 1536w" sizes="100vw" alt="" fetchpriority="high">
+            <img class="journey__backdrop journey__backdrop--brain" data-journey-backdrop="1" src="{{ static('images/journey/brain.webp') }}" srcset="{{ static('images/journey/mobile/brain.webp') }} 768w, {{ static('images/journey/brain.webp') }} 1536w" sizes="100vw" alt="">
+            <img class="journey__backdrop journey__backdrop--circuit" data-journey-backdrop="2" src="{{ static('images/journey/circuit.webp') }}" srcset="{{ static('images/journey/mobile/circuit.webp') }} 768w, {{ static('images/journey/circuit.webp') }} 1536w" sizes="100vw" alt="">
+        </div>
+        <canvas class="journey__canvas" id="home-journey-canvas" data-three-scene="journey" data-three-accent="#9EFFA1" aria-hidden="true"></canvas>
+        <div class="journey__veil" aria-hidden="true"></div>
+        <div class="journey__noise" aria-hidden="true"></div>
+
+        <div class="journey__hud">
+            <span class="journey__mode">{{ t.journey_label }}</span>
+            <div class="journey__controls">
+                <button type="button" data-journey-toggle data-pause-label="{{ t.journey_pause }}" data-resume-label="{{ t.journey_resume }}" aria-pressed="false" aria-controls="home-journey-canvas">
+                    <i aria-hidden="true"></i><span>{{ t.journey_pause }}</span>
+                </button>
+                <a href="#work" data-journey-skip aria-controls="work">{{ t.journey_skip }} ↘</a>
+            </div>
+        </div>
+
+        <div class="journey__intro wrap" data-journey-intro>
+            <p class="eyebrow">{{ t.hero_eyebrow }}</p>
+            <p class="journey__mantra">FROM AI TO X</p>
+            <h1 id="hero-title">
+                <span>{{ t.hero_line_1 }}</span>
+                <strong>{{ t.hero_line_2 }}</strong>
+            </h1>
+            <div class="journey__intro-bottom">
+                <p>{{ t.hero_body }}</p>
+                <a class="orb-button magnetic" href="#work">
+                    <span>{{ t.explore }}</span>
+                    <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 14h17M15 7l7 7-7 7"/></svg>
+                </a>
+            </div>
+        </div>
+
+        <ol class="journey__chapters wrap" aria-live="polite">
+            {% for step in t.journey_steps %}
+            <li data-journey-step="{{ loop.index0 }}"{% if loop.first %} class="is-active"{% endif %}>
+                <span>{{ step.index }}</span>
+                <div><h2>{{ step.title }}</h2><p>{{ step.body }}</p></div>
+            </li>
+            {% endfor %}
+        </ol>
+
+        <div class="journey__rail" aria-hidden="true">
+            <span>X / 00</span>
+            <i><b data-journey-progress></b></i>
+            <em data-journey-index>01 / 04</em>
+        </div>
+        <div class="journey__probe-label" aria-hidden="true"><i></i> FIRST PERSON / LIVE PATH</div>
+        <div class="journey__scroll" aria-hidden="true"><i></i><span>{{ t.scroll }}</span></div>
+    </div>
+</section>
+
+<div class="signal-strip" aria-hidden="true">
+    <div class="signal-strip__track">
+        <span>ARTIFICIAL INTELLIGENCE <i>✦</i></span><span>PRODUCT DESIGN <i>✦</i></span>
+        <span>DIGITAL EXPERIENCES <i>✦</i></span><span>CREATIVE ENGINEERING <i>✦</i></span>
+        <span>ARTIFICIAL INTELLIGENCE <i>✦</i></span><span>PRODUCT DESIGN <i>✦</i></span>
+        <span>DIGITAL EXPERIENCES <i>✦</i></span><span>CREATIVE ENGINEERING <i>✦</i></span>
+    </div>
+</div>
+
+<section class="manifesto section" id="about">
+    <div class="manifesto__halo" aria-hidden="true"></div>
+    <div class="wrap manifesto__grid">
+        <div class="section-label reveal"><span>01</span><p>{{ t.manifesto_kicker }}</p></div>
+        <div class="manifesto__copy">
+            <h2 class="display-title split-text">{{ t.manifesto_title }}</h2>
+            <div class="manifesto__support reveal">
+                <p>{{ t.manifesto_body }}</p>
+                <div class="capability-list">
+                    <span><i>01</i>{{ t.cap_strategy }}</span>
+                    <span><i>02</i>{{ t.cap_ai }}</span>
+                    <span><i>03</i>{{ t.cap_design }}</span>
+                    <span><i>04</i>{{ t.cap_build }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="work section" id="work" data-project-deck>
+    <canvas class="work__canvas" data-orbit-canvas aria-hidden="true"></canvas>
+    <div class="wrap work__head">
+        <div class="section-label reveal"><span>02</span><p>{{ t.work_kicker }}</p></div>
+        <div>
+            <h2 class="display-title split-text">{{ t.work_title }}</h2>
+            <p class="work__hint reveal"><i></i>{{ t.work_hint }}</p>
+        </div>
+    </div>
+
+    {% if projects %}
+    <div class="project-deck" tabindex="0" role="region" aria-roledescription="carousel" aria-label="{{ t.nav_work }}">
+        <div class="project-deck__rail" data-project-rail>
+            {% for project in projects %}
+            <article class="project-card project-card--{{ project.slug }}{% if loop.first %} is-active{% endif %}" data-project-card data-index="{{ loop.index0 }}" aria-hidden="{% if loop.first %}false{% else %}true{% endif %}"{% if not loop.first %} inert{% endif %} style="--accent:{{ project.accent_color }};--index:{{ loop.index0 }}">
+                <div class="project-card__visual">
+                    <img class="project-card__world" src="{{ static(project.case_meta.world_image) }}" srcset="{{ static(project.case_meta.world_image_mobile) }} 768w, {{ static(project.case_meta.world_image) }} 1536w" sizes="(max-width: 760px) 88vw, 72vw" alt="{{ project.display_title }}" loading="lazy" decoding="async">
+                    <div class="project-card__depth project-card__depth--{{ project.case_meta.tone }}" aria-hidden="true">
+                        <i></i><i></i><i></i><span></span>
+                    </div>
+                    {% if project.cover_image %}
+                    <img class="project-card__media project-card__media--image" src="{{ project.cover_image.url }}" alt="" loading="lazy">
+                    {% endif %}
+                    <div class="project-card__artifact" aria-hidden="true"><span>{{ project.case_meta.symbol|default(loop.index) }}</span><i></i></div>
+                    <div class="project-card__wash"></div>
+                </div>
+                <div class="project-card__content">
+                    <div class="project-card__meta">
+                        <span>{{ project.order|add(1)|stringformat('02d') }}</span>
+                        <p>{{ project.display_kicker|default(t.project_label) }} · {{ project.year|default('20XX') }}</p>
+                    </div>
+                    <h3>{{ project.display_title }}</h3>
+                    <p class="project-card__summary">{{ project.display_summary }}</p>
+                    {% if project.case_meta.takeaway %}<p class="project-card__takeaway">{{ project.case_meta.takeaway }}</p>{% endif %}
+                    {% if project.case_meta.ambient %}
+                    <div class="project-card__micro" aria-hidden="true">
+                        {% for word in project.case_meta.ambient %}{% if loop.index <= 3 %}<span>{{ word }}</span>{% endif %}{% endfor %}
+                    </div>
+                    {% endif %}
+                    <a class="text-link magnetic" data-project-link data-project-tabindex="" tabindex="{% if loop.first %}0{% else %}-1{% endif %}" href="/{{ lang }}/projects/{{ project.slug }}/"><span>{{ t.open_case }}</span><i>↗</i></a>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+    <div class="project-nav" aria-label="{{ t.nav_work }}">
+        <button type="button" data-project-prev aria-label="{{ t.prev }}">{% if lang == 'fa' %}→{% else %}←{% endif %}</button>
+        <div class="project-nav__progress"><i data-project-progress></i></div>
+        <span aria-live="polite"><b data-project-current>01</b> / {{ projects|length|stringformat('02d') }}</span>
+        <button type="button" data-project-next aria-label="{{ t.next }}">{% if lang == 'fa' %}←{% else %}→{% endif %}</button>
+    </div>
+    {% else %}
+    <div class="empty-mission wrap"><div class="empty-mission__x">X</div><p>{{ t.no_projects }}</p></div>
+    {% endif %}
+</section>
+
+<section class="lab section">
+    <div class="wrap">
+        <div class="section-label reveal"><span>03</span><p>{{ t.lab_kicker }}</p></div>
+        <div class="lab__intro">
+            <h2 class="display-title split-text">{{ t.lab_title }}</h2>
+        </div>
+        <div class="lab__statement reveal">{{ t.lab_statement }}</div>
+        <div class="force-grid">
+            <article class="force-card reveal" data-tilt><span>01</span><div class="force-card__glyph glyph-discover"><i></i></div><h3>{{ t.phase_1 }}</h3><p>{{ t.phase_1_body }}</p></article>
+            <article class="force-card reveal" data-tilt><span>02</span><div class="force-card__glyph glyph-direct"><i></i></div><h3>{{ t.phase_2 }}</h3><p>{{ t.phase_2_body }}</p></article>
+            <article class="force-card reveal" data-tilt><span>03</span><div class="force-card__glyph glyph-build"><i></i></div><h3>{{ t.phase_3 }}</h3><p>{{ t.phase_3_body }}</p></article>
+            <article class="force-card reveal" data-tilt><span>04</span><div class="force-card__glyph glyph-grow"><i></i></div><h3>{{ t.phase_4 }}</h3><p>{{ t.phase_4_body }}</p></article>
+        </div>
+    </div>
+</section>
+
+<section class="founder section" id="founder">
+    <div class="wrap founder__grid">
+        <div class="founder__portrait reveal" data-tilt>
+            {% if ceo and ceo.portrait %}
+            <img src="{{ ceo.portrait.url }}" alt="{{ ceo.display_name }}" loading="lazy">
+            {% else %}
+            <div class="founder__placeholder">
+                <div class="founder__monogram" aria-hidden="true"><span>EG</span><i></i></div>
+                <p>{{ t.ceo_placeholder }}</p>
+            </div>
+            {% endif %}
+            <div class="founder__orbit" aria-hidden="true"><i></i><i></i><i></i></div>
+            <i class="founder__scan" aria-hidden="true"></i>
+            <span class="founder__tag">AI LEAD / 01</span>
+            <div class="founder__panel" aria-hidden="true">
+                <span>VISION</span><span>GAN</span><span>LLM</span><span>RAG</span>
+            </div>
+        </div>
+        <div class="founder__copy">
+            <div class="section-label reveal"><span>04</span><p>{{ t.ceo_kicker }}</p></div>
+            <h2 class="display-title split-text">{{ t.ceo_title }}</h2>
+            {% if ceo %}
+            <div class="founder__identity reveal"><h3>{{ ceo.display_name }}</h3><span>{{ ceo.display_role }}</span></div>
+            <p class="founder__bio reveal">{{ ceo.display_bio }}</p>
+            <div class="founder__stats reveal">
+                {% for item in t.ceo_stats %}
+                <div><strong>{{ item.value }}</strong><span>{{ item.label }}</span></div>
+                {% endfor %}
+            </div>
+            <div class="founder__skillwall reveal">
+                {% for group in t.ceo_skill_groups %}
+                <article>
+                    <h3>{{ group.title }}</h3>
+                    <p>{{ group.items }}</p>
+                </article>
+                {% endfor %}
+            </div>
+            {% if ceo.display_quote %}<blockquote class="reveal">“{{ ceo.display_quote }}”</blockquote>{% endif %}
+            <div class="founder__links reveal">
+                {% if ceo.linkedin_url %}<a href="{{ ceo.linkedin_url }}" target="_blank" rel="noopener">LinkedIn ↗</a>{% endif %}
+                {% if ceo.email %}<a href="mailto:{{ ceo.email }}">Email ↗</a>{% endif %}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<section class="contact contact--classic section" id="contact">
+    <div class="contact--classic__glow" aria-hidden="true"></div>
+    <div class="contact--classic__orbit" aria-hidden="true"><i></i><i></i></div>
+    <div class="wrap contact-classic">
+        <div class="contact-classic__intro">
+            <div class="section-label"><span>05</span><p>{{ t.contact_kicker }}</p></div>
+            <h2 class="display-title">{{ t.contact_title }}</h2>
+            <p class="contact-classic__lead">{{ t.contact_body }}</p>
+
+            <div class="contact-classic__direct">
+                <div class="contact-classic__direct-head">
+                    <span>{% if lang == 'fa' %}ارتباط مستقیم{% else %}Direct contact{% endif %}</span>
+                    <em><i></i>{% if lang == 'fa' %}پاسخ‌گویی فعال{% else %}Available now{% endif %}</em>
+                </div>
+                <strong class="contact-classic__phone" dir="ltr">{{ t.contact_phone }}</strong>
+                <div class="contact-classic__channels">
+                    <a href="https://t.me/+989307153736" target="_blank" rel="noopener"><i>01</i><span>{{ t.contact_telegram }}</span><b>↗</b></a>
+                    <a href="https://ble.ir/+989307153736" target="_blank" rel="noopener"><i>02</i><span>{{ t.contact_bale }}</span><b>↗</b></a>
+                </div>
+            </div>
+        </div>
+
+        <form class="brief-form" method="post" action="/{{ lang }}/#contact" novalidate>
+            {{ csrf_field() }}
+            <header class="brief-form__head">
+                <div>
+                    <span>{{ t.form_kicker }}</span>
+                    <em>PROJECT BRIEF / 03</em>
+                </div>
+                <h3>{{ t.form_title }}</h3>
+                <p>{% if lang == 'fa' %}فقط سه پاسخ کوتاه؛ ادامه مسیر با ما{% else %}Only three short answers; we handle the next step{% endif %}</p>
+            </header>
+            <div class="brief-field">
+                <span class="brief-field__index">01</span>
+                <div>
+                    <label for="{{ form.name.id_for_label }}">{{ t.form_name }}</label>
+                    {{ form.name.html }}
+                    {% if form.name.errors %}<div id="id_name_error">{% for error in form.name.errors %}<small>{{ error }}</small>{% endfor %}</div>{% endif %}
+                </div>
+            </div>
+            <div class="brief-field">
+                <span class="brief-field__index">02</span>
+                <div>
+                    <label for="{{ form.phone.id_for_label }}">{{ t.form_phone }}</label>
+                    {{ form.phone.html }}
+                    {% if form.phone.errors %}<div id="id_phone_error">{% for error in form.phone.errors %}<small>{{ error }}</small>{% endfor %}</div>{% endif %}
+                </div>
+            </div>
+            <div class="brief-field brief-field--message">
+                <span class="brief-field__index">03</span>
+                <div>
+                    <label for="{{ form.message.id_for_label }}">{{ t.form_message }}</label>
+                    {{ form.message.html }}
+                    {% if form.message.errors %}<div id="id_message_error">{% for error in form.message.errors %}<small>{{ error }}</small>{% endfor %}</div>{% endif %}
+                </div>
+            </div>
+            <div class="brief-form__honeypot" aria-hidden="true">{{ form.website.html }}</div>
+            <footer class="brief-form__footer">
+                <p><i aria-hidden="true">✓</i>{{ t.form_privacy }}</p>
+                <button class="brief-form__submit magnetic" type="submit"><span>{{ t.form_send }}</span><i aria-hidden="true">↗</i></button>
+            </footer>
+        </form>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="footer__word" aria-hidden="true">EXXA</div>
+    <div class="wrap footer__bottom">
+        <p>© {{ year }} EXXA · FROM AI TO X</p>
+        <div>{% if site %}{% if site.linkedin_url %}<a href="{{ site.linkedin_url }}" target="_blank" rel="noopener">LinkedIn</a>{% endif %}{% if site.instagram_url %}<a href="{{ site.instagram_url }}" target="_blank" rel="noopener">Instagram</a>{% endif %}{% endif %}</div>
+        <p>{% if site %}{% if lang == 'fa' %}{{ site.location_fa }}{% else %}{{ site.location_en }}{% endif %}{% else %}{{ t.footer_location }}{% endif %}</p>
+    </div>
+</footer>
+{% endblock %}

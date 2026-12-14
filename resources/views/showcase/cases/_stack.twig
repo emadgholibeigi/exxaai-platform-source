@@ -1,0 +1,13 @@
+{% if project.tech_items or project.external_url %}
+<div class="experience-stack reveal">
+    {% if project.tech_items %}
+    <div>
+        <span>{{ t.detail_stack }}</span>
+        <p>{% for tech in project.tech_items %}<i>{{ tech }}</i>{% endfor %}</p>
+    </div>
+    {% endif %}
+    {% if project.external_url %}
+    <a href="{{ project.external_url }}" target="_blank" rel="noopener"><span>{{ t.detail_visit }}</span><b>↗</b></a>
+    {% endif %}
+</div>
+{% endif %}

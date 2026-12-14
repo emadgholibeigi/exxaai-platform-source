@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-labelledby="exxa-title exxa-desc">
+  <title id="exxa-title">EXXA</title>
+  <desc id="exxa-desc">Two forward paths intersect to form an X around a negative-space portal.</desc>
+  <defs>
+    <linearGradient id="path-a" x1="10" y1="10" x2="86" y2="86" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F8FAFF"/><stop offset=".5" stop-color="#BDF8D2"/><stop offset="1" stop-color="#63F0A2"/>
+    </linearGradient>
+    <linearGradient id="path-b" x1="86" y1="10" x2="10" y2="86" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A88CFF"/><stop offset=".52" stop-color="#F9F6FF"/><stop offset="1" stop-color="#61D8FF"/>
+    </linearGradient>
+    <mask id="portal-cut">
+      <rect width="96" height="96" fill="white"/>
+      <path d="M48 34 62 48 48 62 34 48Z" fill="black"/>
+    </mask>
+  </defs>
+  <g mask="url(#portal-cut)">
+    <path d="M9 9h25l53 53v25H62L9 34V9Z" fill="url(#path-a)"/>
+    <path d="M62 9h25v25L34 87H9V62L62 9Z" fill="url(#path-b)"/>
+    <path d="M17 13 83 79M79 13 13 79" fill="none" stroke="#fff" stroke-opacity=".34" stroke-width="1.5"/>
+  </g>
+  <path d="M48 34 62 48 48 62 34 48 48 34Z" fill="none" stroke="#DFFFF0" stroke-opacity=".74" stroke-width="1.4"/>
+  <path d="M43 48h10" stroke="#9EFFA1" stroke-width="1.5" stroke-linecap="round" opacity=".82"/>
+</svg>

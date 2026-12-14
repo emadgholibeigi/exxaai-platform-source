@@ -1,0 +1,288 @@
+{
+  "fa": {
+    "lang_name": "EN",
+    "language_label": "English",
+    "skip": "رفتن به محتوا",
+    "nav_work": "پروژه‌ها",
+    "nav_games": "بازی‌ها",
+    "nav_about": "درباره ما",
+    "nav_ceo": "مدیرعامل",
+    "nav_contact": "شروع همکاری",
+    "hero_eyebrow": "استودیوی هوش مصنوعی، بینایی ماشین و تجربه‌های نامتعارف",
+    "hero_line_1": "از هوش مصنوعی",
+    "hero_line_2": "تا ناشناخته‌ها",
+    "hero_body": "پرونده‌های پیچیده را به محصول، روایت و تجربه‌ای تبدیل می‌کنیم که در نگاه اول می‌درخشد و در اجرا دوام می‌آورد",
+    "explore": "ورود به دنیای EXXA",
+    "scroll": "اسکرول برای کشف",
+    "journey_label": "سفر تعاملی EXXA",
+    "journey_skip": "رد کردن سفر سه‌بعدی",
+    "journey_pause": "توقف حرکت",
+    "journey_resume": "ادامه حرکت",
+    "journey_steps": [
+      {
+        "index": "01",
+        "title": "از دل کیهان",
+        "body": "هر مسئله بزرگ از نقطه‌ای کوچک شروع می‌شود؛ ما فاصله میان ایده و جهان واقعی را طی می‌کنیم"
+      },
+      {
+        "index": "02",
+        "title": "به مرز هوش",
+        "body": "از کنار سیاره‌ها عبور می‌کنیم تا به مغزی برسیم که ماشین، داده و تجربه را به هم متصل می‌کند"
+      },
+      {
+        "index": "03",
+        "title": "درون مدارها",
+        "body": "میان نورون‌ها، سیم‌ها و پردازنده‌ها جلو می‌رویم؛ جایی که تصمیم‌ها شکل می‌گیرند"
+      },
+      {
+        "index": "04",
+        "title": "وارد پرونده‌ها شو",
+        "body": "هر پروژه یک جهان مستقل است؛ با منطق، ریتم و زبان فضایی مخصوص خودش"
+      }
+    ],
+    "manifesto_kicker": "چرا EXXA",
+    "manifesto_title": "فناوری باید شگفت‌انگیز باشد؛ نه پیچیده",
+    "manifesto_body": "استراتژی، طراحی، هوش مصنوعی و مهندسی را در یک تیم جمع کرده‌ایم. مسئله مبهم وارد می‌شود؛ محصولی روشن، نمایشی و قابل دفاع بیرون می‌آید",
+    "cap_strategy": "استراتژی محصول",
+    "cap_ai": "هوش مصنوعی کاربردی",
+    "cap_design": "طراحی تجربه",
+    "cap_build": "مهندسی مقیاس‌پذیر",
+    "work_kicker": "ماموریت‌های منتخب",
+    "work_title": "پرونده‌های X",
+    "work_hint": "بکش، اسکرول کن یا از کلیدهای جهت استفاده کن",
+    "open_case": "مشاهده پرونده",
+    "project_label": "پروژه",
+    "prev": "قبلی",
+    "next": "بعدی",
+    "lab_kicker": "روش کار",
+    "lab_title": "یک تیم. چهار نیروی هم‌زمان",
+    "lab_statement": "از اولین سوال تا محصول نهایی، فاصله میان فکر و اجرا را حذف می‌کنیم",
+    "phase_1": "کشف",
+    "phase_1_body": "مسئله واقعی را از دل نویز پیدا می‌کنیم",
+    "phase_2": "جهت",
+    "phase_2_body": "استراتژی، روایت و تجربه را هم‌راستا می‌کنیم",
+    "phase_3": "ساخت",
+    "phase_3_body": "سریع می‌سازیم، دقیق آزمایش می‌کنیم",
+    "phase_4": "رشد",
+    "phase_4_body": "داده را به تصمیم و حرکت تبدیل می‌کنیم",
+    "ceo_kicker": "بنیان‌گذار و مدیرعامل",
+    "ceo_title": "معماری هوش، قبل از نمایش",
+    "ceo_placeholder": "عماد قلی‌بیگی · AI Lead",
+    "ceo_stats": [
+      {
+        "value": "AI",
+        "label": "معماری سامانه‌های هوشمند"
+      },
+      {
+        "value": "CV",
+        "label": "بینایی کامپیوتر و Change Detection"
+      },
+      {
+        "value": "LLM",
+        "label": "RAG، NLP و دستیارهای دانشی"
+      }
+    ],
+    "ceo_skill_groups": [
+      {
+        "title": "زبان‌ها و ابزارها",
+        "items": "Python, PyTorch, TensorFlow, Keras, FastAPI, REST API, Docker, Git, Linux, Jupyter, NumPy, Pandas, Scikit-learn"
+      },
+      {
+        "title": "یادگیری ماشین",
+        "items": "Machine Learning, Deep Learning, CNNs, RNNs, LSTM, Transformers, Attention, Transfer Learning, Data Augmentation, XAI"
+      },
+      {
+        "title": "بینایی و مدل مولد",
+        "items": "Computer Vision, Image Classification, Object Detection, Segmentation, Satellite Image Analysis, Change Detection, Face Recognition, GAN, StyleGAN"
+      },
+      {
+        "title": "LLM و صوت",
+        "items": "NLP, LLMs, Prompt Engineering, RAG, Hugging Face, Fine-tuning, PEFT/LoRA, Speaker Recognition, Audio Feature Engineering"
+      }
+    ],
+    "contact_kicker": "ارتباط مستقیم",
+    "contact_title": "پروژه‌ات را با ما شروع کن",
+    "contact_body": "نام، شماره تماس و یک توضیح کوتاه از پروژه را بفرستید؛ بررسی می‌کنیم و برای ادامه مسیر با شما تماس می‌گیریم",
+    "contact_personal_email": "gholibeigiem@gmail.com",
+    "contact_telegram": "Telegram",
+    "contact_bale": "بله",
+    "contact_phone": "0930 715 3736",
+    "form_kicker": "فرم شروع پروژه",
+    "form_title": "پروژه را کوتاه تعریف کنید",
+    "form_name": "نام و نام خانوادگی",
+    "form_phone": "شماره تماس",
+    "form_email": "ایمیل (اختیاری)",
+    "form_company": "شرکت / تیم (اختیاری)",
+    "form_message": "توضیح کوتاه پروژه",
+    "form_send": "ارسال برای بررسی",
+    "form_privacy": "اطلاعات شما فقط برای بررسی پروژه و تماس با شما استفاده می‌شود",
+    "form_success": "درخواست پروژه ثبت شد. پس از بررسی با شما تماس می‌گیریم",
+    "form_error": "لطفاً موارد مشخص‌شده را اصلاح کنید",
+    "footer_tagline": "FROM AI TO X",
+    "footer_location": "ایران · جهانی",
+    "detail_back": "بازگشت به آرشیو",
+    "detail_challenge": "داستان پروژه",
+    "detail_stack": "ابزار و فناوری",
+    "detail_visit": "بازدید پروژه",
+    "detail_next": "ماموریت بعدی",
+    "detail_visuals": "تصویرهای زنده پروژه",
+    "detail_still": "تصویر ثابت",
+    "detail_motion": "تصویر متحرک",
+    "no_projects": "اولین پروژه‌های EXXA به‌زودی اینجا فرود می‌آیند",
+    "games_title": "بازی‌های EXXA",
+    "games_eyebrow": "EXXA GAMES / PLAY",
+    "games_intro": "تجربه‌های بازی‌محور ساخته‌شده در EXXA؛ هر بازی با شخصیت، ریتم و حال‌وهوای خودش.",
+    "games_collection": "منتخب EXXA GAMES",
+    "games_featured": "بازی",
+    "games_highlights": "ویژگی‌های تجربه",
+    "games_available_on": "پلتفرم",
+    "games_contact": "گفت‌وگو دربارهٔ بازی",
+    "games_download": "دریافت از کافه‌بازار",
+    "games_contact_cta": "درخواست اطلاعات بیشتر",
+    "games_coming_soon": "معرفی تکمیلی به‌زودی",
+    "games_footer": "بازی‌های تازهٔ پوشهٔ Exxa games در انتشار بعدی به این مجموعه اضافه می‌شوند."
+  },
+  "en": {
+    "lang_name": "فا",
+    "language_label": "فارسی",
+    "skip": "Skip to content",
+    "nav_work": "Work",
+    "nav_games": "Games",
+    "nav_about": "About",
+    "nav_ceo": "Founder",
+    "nav_contact": "Start a project",
+    "hero_eyebrow": "AI, computer vision, and unusual digital experiences",
+    "hero_line_1": "From AI",
+    "hero_line_2": "to X",
+    "hero_body": "We turn complex missions into products, stories, and experiences that look sharp at first glance and hold up in execution",
+    "explore": "Enter EXXA universe",
+    "scroll": "Scroll to discover",
+    "journey_label": "The EXXA interactive journey",
+    "journey_skip": "Skip the 3D journey",
+    "journey_pause": "Pause motion",
+    "journey_resume": "Resume motion",
+    "journey_steps": [
+      {
+        "index": "01",
+        "title": "From deep space",
+        "body": "Every ambitious mission starts as a small signal. We travel the distance between an idea and the real world"
+      },
+      {
+        "index": "02",
+        "title": "Toward intelligence",
+        "body": "We pass planets to reach a mind where machine, data, and experience become one system"
+      },
+      {
+        "index": "03",
+        "title": "Inside the circuitry",
+        "body": "We move through neurons, wires, and processors—the place where decisions take form"
+      },
+      {
+        "index": "04",
+        "title": "Enter the case files",
+        "body": "Every project is its own world, with a distinct logic, rhythm, and spatial language"
+      }
+    ],
+    "manifesto_kicker": "Why EXXA",
+    "manifesto_title": "Technology should feel like magic, not machinery",
+    "manifesto_body": "Strategy, design, AI, and engineering live in one room. Ambiguous problems enter; clear, cinematic, defensible products leave",
+    "cap_strategy": "Product strategy",
+    "cap_ai": "Applied intelligence",
+    "cap_design": "Experience design",
+    "cap_build": "Scalable engineering",
+    "work_kicker": "Selected missions",
+    "work_title": "The X files",
+    "work_hint": "Drag, scroll, or use arrow keys to navigate",
+    "open_case": "Open case file",
+    "project_label": "Project",
+    "prev": "Previous",
+    "next": "Next",
+    "lab_kicker": "How we move",
+    "lab_title": "One team. Four forces in sync",
+    "lab_statement": "From first question to final product, we remove the distance between thought and execution",
+    "phase_1": "Discover",
+    "phase_1_body": "Find the real problem beneath the noise",
+    "phase_2": "Direct",
+    "phase_2_body": "Align strategy, story, and experience",
+    "phase_3": "Build",
+    "phase_3_body": "Move fast, test precisely, polish deeply",
+    "phase_4": "Grow",
+    "phase_4_body": "Turn signals into decisions and momentum",
+    "ceo_kicker": "Founder & CEO",
+    "ceo_title": "Intelligence architecture before spectacle",
+    "ceo_placeholder": "Emad Gholibeigi · AI Lead",
+    "ceo_stats": [
+      {
+        "value": "AI",
+        "label": "Intelligent system architecture"
+      },
+      {
+        "value": "CV",
+        "label": "Computer vision and change detection"
+      },
+      {
+        "value": "LLM",
+        "label": "RAG, NLP, and knowledge assistants"
+      }
+    ],
+    "ceo_skill_groups": [
+      {
+        "title": "Languages & tools",
+        "items": "Python, PyTorch, TensorFlow, Keras, FastAPI, REST API, Docker, Git, Linux, Jupyter, NumPy, Pandas, Scikit-learn"
+      },
+      {
+        "title": "Machine learning",
+        "items": "Machine Learning, Deep Learning, CNNs, RNNs, LSTM, Transformers, Attention, Transfer Learning, Data Augmentation, XAI"
+      },
+      {
+        "title": "Vision & generative AI",
+        "items": "Computer Vision, Image Classification, Object Detection, Segmentation, Satellite Image Analysis, Change Detection, Face Recognition, GAN, StyleGAN"
+      },
+      {
+        "title": "LLM & audio",
+        "items": "NLP, LLMs, Prompt Engineering, RAG, Hugging Face, Fine-tuning, PEFT/LoRA, Speaker Recognition, Audio Feature Engineering"
+      }
+    ],
+    "contact_kicker": "Direct contact",
+    "contact_title": "Start your project with us",
+    "contact_body": "Send your name, phone number, and a short project brief; we will review it and contact you about the next step",
+    "contact_personal_email": "gholibeigiem@gmail.com",
+    "contact_telegram": "Telegram",
+    "contact_bale": "Bale",
+    "contact_phone": "0930 715 3736",
+    "form_kicker": "Project intake",
+    "form_title": "Describe the project briefly",
+    "form_name": "Full name",
+    "form_phone": "Phone number",
+    "form_email": "Email (optional)",
+    "form_company": "Company / team (optional)",
+    "form_message": "Short project brief",
+    "form_send": "Send for review",
+    "form_privacy": "We only use your details to review the project and contact you",
+    "form_success": "Project request received. We will review it and contact you soon",
+    "form_error": "Please correct the highlighted fields",
+    "footer_tagline": "FROM AI TO X",
+    "footer_location": "Iran · Worldwide",
+    "detail_back": "Back to archive",
+    "detail_challenge": "Project story",
+    "detail_stack": "Tools & technologies",
+    "detail_visit": "Visit project",
+    "detail_next": "Next mission",
+    "detail_visuals": "Live project visuals",
+    "detail_still": "Still image",
+    "detail_motion": "Motion image",
+    "no_projects": "EXXA’s first missions will land here soon",
+    "games_title": "Games by EXXA",
+    "games_eyebrow": "EXXA GAMES / PLAY",
+    "games_intro": "Playful experiences made at EXXA—each with its own character, rhythm, and point of view.",
+    "games_collection": "SELECTED EXXA GAMES",
+    "games_featured": "GAME",
+    "games_highlights": "Experience highlights",
+    "games_available_on": "Platform",
+    "games_contact": "Talk about this game",
+    "games_download": "Get it on Cafe Bazaar",
+    "games_contact_cta": "Ask for more information",
+    "games_coming_soon": "More details coming soon",
+    "games_footer": "New folders inside Exxa games are added to this collection on the next release."
+  }
+}

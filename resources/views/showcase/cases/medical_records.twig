@@ -1,0 +1,75 @@
+<article class="case immersive-case records-case" style="--accent:{{ project.accent_color }}" data-next-case-url="{% if next_project %}/{{ lang }}/projects/{{ next_project.slug }}/{% endif %}" data-prev-case-url="{% if previous_project %}/{{ lang }}/projects/{{ previous_project.slug }}/{% endif %}">
+    <section class="case-journey case-journey--medical" id="case-journey-{{ project.slug }}" data-case-journey data-journey-slug="{{ project.slug }}" aria-label="{{ project.display_title }}">
+    <div class="case-journey__sticky">
+    <header class="records-hero">
+        <canvas class="case-webgl" data-three-scene="case" data-three-slug="{{ project.slug }}" data-three-tone="medical" data-three-accent="{{ project.accent_color }}" aria-hidden="true"></canvas>
+        <div class="records-hero__visual">
+            <img src="{{ static(project.case_meta.world_image) }}" srcset="{{ static(project.case_meta.world_image_mobile) }} 768w, {{ static(project.case_meta.world_image) }} 1536w" sizes="100vw" alt="{{ project.display_title }}" fetchpriority="high">
+            <div class="records-hero__documents" aria-hidden="true"><i></i><i></i><i></i><span>LLM</span></div>
+        </div>
+        <div class="records-hero__copy">
+            <a class="experience-back" href="/{{ lang }}/#work">← {{ t.detail_back }}</a>
+            <p class="eyebrow">{{ project.case_meta.signal }}</p>
+            <h1>{{ project.display_title }}</h1>
+            <p>{{ project.display_summary }}</p>
+            <span class="records-hero__note">DECISION SUPPORT / HUMAN REVIEW</span>
+        </div>
+    </header>
+    {% include 'showcase/cases/_journey_hud.twig' %}
+    </div>
+    </section>
+
+    <section class="records-transform section" id="case-content" tabindex="-1">
+        <div class="wrap records-transform__heading">
+            <span>UNSTRUCTURED → REVIEWABLE</span>
+            <h2>{{ project.case_meta.blueprint_title }}</h2>
+            <p>{{ project.case_meta.blueprint_body }}</p>
+        </div>
+        <div class="wrap records-transform__desk reveal">
+            <div class="records-transform__raw">
+                <article><i></i><i></i><i></i><i></i></article>
+                <article><i></i><i></i><i></i></article>
+                <article><i></i><i></i><i></i><i></i><i></i></article>
+            </div>
+            <div class="records-transform__flow" aria-hidden="true"><span></span><b>AI</b><span></span></div>
+            <div class="records-transform__structured">
+                <header><span>PATIENT CONTEXT</span><i></i></header>
+                <div><b>01</b><span></span><span></span></div>
+                <div><b>02</b><span></span><span></span></div>
+                <div><b>03</b><span></span><span></span></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="records-story section">
+        <div class="wrap records-story__grid">
+            <div>
+                <p class="eyebrow">{{ t.detail_challenge }}</p>
+                <h2>{{ project.case_meta.takeaway }}</h2>
+            </div>
+            <div>
+                <p>{{ project.display_description|linebreaksbr }}</p>
+                <blockquote>AI SUPPORTS THE CARE TEAM. CLINICAL JUDGMENT REMAINS HUMAN.</blockquote>
+                {% include 'showcase/cases/_stack.twig' %}
+            </div>
+        </div>
+    </section>
+
+    <section class="records-proof">
+        <div class="wrap records-proof__grid">
+            {% for stat in project.case_meta.stats %}
+            <article class="reveal"><span>{{ loop.index|stringformat('02d') }}</span><strong>{{ stat.value }}</strong><h2>{{ stat.label }}</h2><p>{{ stat.detail }}</p></article>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="records-system section">
+        <div class="wrap records-system__head"><span>CLINICAL / KNOWLEDGE LAYERS</span><h2>{{ project.case_meta.visual_title }}</h2></div>
+        <div class="wrap records-system__cards">
+            {% for item in project.case_meta.capabilities %}
+            <article class="reveal"><span>{{ loop.index|stringformat('02d') }}</span><h3>{{ item.title }}</h3><p>{{ item.body }}</p><i aria-hidden="true"></i></article>
+            {% endfor %}
+        </div>
+    </section>
+    {% include 'showcase/cases/_next.twig' %}
+</article>

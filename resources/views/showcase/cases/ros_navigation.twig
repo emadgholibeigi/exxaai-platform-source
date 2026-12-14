@@ -1,0 +1,63 @@
+<article class="case immersive-case ros-case" style="--accent:{{ project.accent_color }}" data-next-case-url="{% if next_project %}/{{ lang }}/projects/{{ next_project.slug }}/{% endif %}" data-prev-case-url="{% if previous_project %}/{{ lang }}/projects/{{ previous_project.slug }}/{% endif %}">
+    <section class="case-journey case-journey--robotics" id="case-journey-{{ project.slug }}" data-case-journey data-journey-slug="{{ project.slug }}" aria-label="{{ project.display_title }}">
+    <div class="case-journey__sticky">
+    <header class="ros-hero">
+        <canvas class="case-webgl" data-three-scene="case" data-three-slug="{{ project.slug }}" data-three-tone="robotics" data-three-accent="{{ project.accent_color }}" aria-hidden="true"></canvas>
+        <div class="ros-hero__map">
+            <img src="{{ static(project.case_meta.world_image) }}" srcset="{{ static(project.case_meta.world_image_mobile) }} 768w, {{ static(project.case_meta.world_image) }} 1536w" sizes="100vw" alt="{{ project.display_title }}" fetchpriority="high">
+            <div class="ros-hero__lidar" aria-hidden="true"><i></i><i></i><i></i><span></span></div>
+            <div class="ros-hero__route" aria-hidden="true"><b></b><b></b><b></b></div>
+        </div>
+        <div class="ros-hero__console">
+            <a class="experience-back" href="/{{ lang }}/#work">← {{ t.detail_back }}</a>
+            <span class="ros-hero__status"><i></i> AUTONOMY ONLINE</span>
+            <p class="eyebrow">{{ project.case_meta.signal }}</p>
+            <h1>{{ project.display_title }}</h1>
+            <p>{{ project.display_summary }}</p>
+            <div class="ros-hero__readouts">
+                {% for stat in project.case_meta.stats %}<span><b>{{ stat.value }}</b><em>{{ stat.label }}</em></span>{% endfor %}
+            </div>
+        </div>
+    </header>
+    {% include 'showcase/cases/_journey_hud.twig' %}
+    </div>
+    </section>
+
+    <section class="ros-mission section" id="case-content" tabindex="-1">
+        <div class="wrap ros-mission__grid">
+            <div class="ros-mission__copy">
+                <p class="eyebrow">MISSION / UNKNOWN SPACE</p>
+                <h2>{{ project.case_meta.blueprint_title }}</h2>
+                <p>{{ project.display_description|linebreaksbr }}</p>
+                {% include 'showcase/cases/_stack.twig' %}
+            </div>
+            <div class="ros-mission__terminal reveal" aria-label="{{ project.case_meta.visual_title }}">
+                <header><span>ROS MASTER</span><i></i><i></i><i></i></header>
+                <div>
+                    <p><b>01</b> sensor_fusion.launch</p>
+                    <p><b>02</b> lidar_scan → map</p>
+                    <p><b>03</b> localization: stable</p>
+                    <p><b>04</b> route: replanning</p>
+                    <p><b>05</b> autonomy: ready</p>
+                </div>
+                <span class="ros-mission__cursor">_</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="ros-map-section">
+        <div class="ros-map-section__grid" aria-hidden="true"></div>
+        <div class="wrap ros-map-section__head"><span>SLAM / LIVE MAP</span><h2>{{ project.case_meta.visual_title }}</h2><p>{{ project.case_meta.visual_body }}</p></div>
+        <div class="wrap ros-map-section__nodes">
+            {% for item in project.case_meta.capabilities %}
+            <article class="reveal"><span>{{ loop.index|stringformat('02d') }}</span><i aria-hidden="true"></i><h3>{{ item.title }}</h3><p>{{ item.body }}</p></article>
+            {% endfor %}
+        </div>
+        <div class="ros-map-section__bot" aria-hidden="true"><span></span><i></i></div>
+    </section>
+
+    <section class="ros-takeaway section">
+        <div class="wrap"><span>ROBOT / WORLD MODEL</span><h2>{{ project.case_meta.takeaway }}</h2></div>
+    </section>
+    {% include 'showcase/cases/_next.twig' %}
+</article>

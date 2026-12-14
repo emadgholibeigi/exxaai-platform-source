@@ -1,0 +1,72 @@
+{% extends 'showcase/base.twig' %}
+{% block title %}{{ t.games_title }} | EXXA · FROM AI TO X{% endblock %}
+{% block og_title %}{{ t.games_title }} | EXXA GAMES{% endblock %}
+{% block meta_description %}{{ t.games_intro }}{% endblock %}
+{% block og_description %}{{ t.games_intro }}{% endblock %}
+{% block page_name %}games{% endblock %}
+{% block extra_styles %}<link rel="stylesheet" href="{{ static('css/exxa-games.css') }}?v={{ asset_version }}">{% endblock %}
+
+{% block content %}
+<section class="games-hero" aria-labelledby="games-title">
+    <div class="games-hero__orb" aria-hidden="true"><i></i><i></i><span>EXXA</span></div>
+    <div class="wrap games-hero__layout">
+        <div class="games-hero__copy">
+            <p class="games-eyebrow"><i></i>{{ t.games_eyebrow }}</p>
+            <h1 id="games-title">{{ t.games_title }}</h1>
+            <p class="games-hero__intro">{{ t.games_intro }}</p>
+            <a class="games-hero__link" href="#game-library"><span>{{ t.games_collection }}</span><b aria-hidden="true">↓</b></a>
+        </div>
+    </div>
+    <div class="games-hero__index" aria-hidden="true"><span>EXXA</span><i></i><span>GAMES / 001</span></div>
+</section>
+
+<section class="games-library section" id="game-library" aria-labelledby="games-library-title">
+    <div class="wrap">
+        <header class="games-library__header">
+            <div class="section-label"><span>01</span><p>{{ t.games_collection }}</p></div>
+            <h2 class="display-title" id="games-library-title">{% if lang == 'fa' %}جهان‌هایی برای بازی{% else %}Worlds made to play{% endif %}</h2>
+        </header>
+        <div class="games-grid">
+            {% for game in games %}
+            <article class="game-card" style="--game-accent:{{ game.accent_color|default('#9EFFA1') }}">
+                <div class="game-card__visual">
+                    {% if game.image %}
+                    <img src="{{ static(game.image) }}" alt="" loading="lazy" decoding="async">
+                    {% else %}
+                    <div class="game-card__placeholder" aria-hidden="true"><span>EXXA</span><b>{{ game.slug|upper }}</b><i></i></div>
+                    {% endif %}
+                    <span class="game-card__number">{{ loop.index|stringformat('02d') }}</span>
+                    <span class="game-card__platform">{{ game.display_platform|default(t.games_coming_soon) }}</span>
+                </div>
+                <div class="game-card__content">
+                    <p class="game-card__kicker">{{ game.display_kicker }}</p>
+                    <h3>{{ game.display_title }}</h3>
+                    <p class="game-card__description">{{ game.display_description }}</p>
+                    <div class="game-card__features">
+                        <span class="game-card__features-label">{{ t.games_highlights }}</span>
+                        <ul>
+                            {% for feature in game.display_features %}<li>{{ feature }}</li>{% endfor %}
+                        </ul>
+                    </div>
+                    <div class="game-card__actions">
+                        {% if game.store_url %}
+                        <a class="game-card__download" href="{{ game.store_url }}" target="_blank" rel="noopener noreferrer"><span>{{ t.games_download }}</span><i aria-hidden="true">↗</i></a>
+                        {% endif %}
+                        <a class="game-card__contact" href="/{{ lang }}/#contact"><span>{{ t.games_contact_cta }}</span><i aria-hidden="true">↗</i></a>
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+        <p class="games-library__note">{{ t.games_footer }}</p>
+    </div>
+</section>
+
+<footer class="footer footer--compact">
+    <div class="wrap footer__bottom">
+        <p>© {{ year }} EXXA · FROM AI TO X</p>
+        <a href="/{{ lang }}/" aria-label="EXXA · FROM AI TO X"><img src="{{ static('images/brand/exxa-mark-reversed.svg') }}" alt=""></a>
+        <p>{{ t.footer_location }}</p>
+    </div>
+</footer>
+{% endblock %}

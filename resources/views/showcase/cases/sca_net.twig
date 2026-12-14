@@ -1,0 +1,75 @@
+<article class="case immersive-case satellite-case" style="--accent:{{ project.accent_color }}" data-next-case-url="{% if next_project %}/{{ lang }}/projects/{{ next_project.slug }}/{% endif %}" data-prev-case-url="{% if previous_project %}/{{ lang }}/projects/{{ previous_project.slug }}/{% endif %}">
+    <section class="case-journey case-journey--satellite" id="case-journey-{{ project.slug }}" data-case-journey data-journey-slug="{{ project.slug }}" aria-label="{{ project.display_title }}">
+    <div class="case-journey__sticky">
+    <header class="satellite-hero">
+        <canvas class="case-webgl" data-three-scene="case" data-three-slug="{{ project.slug }}" data-three-tone="satellite" data-three-accent="{{ project.accent_color }}" aria-hidden="true"></canvas>
+        <div class="satellite-hero__frames" aria-hidden="true">
+            <figure><img src="{{ static(project.case_meta.world_image) }}" srcset="{{ static(project.case_meta.world_image_mobile) }} 768w, {{ static(project.case_meta.world_image) }} 1536w" sizes="100vw" alt="" fetchpriority="high"><span>T1 / BEFORE</span></figure>
+            <figure><img src="{{ static(project.case_meta.world_image) }}" srcset="{{ static(project.case_meta.world_image_mobile) }} 768w, {{ static(project.case_meta.world_image) }} 1536w" sizes="100vw" alt=""><span>T2 / AFTER</span></figure>
+            <i></i>
+        </div>
+        <div class="satellite-hero__grid" aria-hidden="true"></div>
+        <div class="wrap satellite-hero__content">
+            <a class="experience-back" href="/{{ lang }}/#work">← {{ t.detail_back }}</a>
+            <p class="eyebrow">{{ project.case_meta.signal }}</p>
+            <h1>{{ project.display_title }}</h1>
+            <p>{{ project.display_summary }}</p>
+        </div>
+        <div class="satellite-hero__coordinates" aria-hidden="true"><span>35° 41′ N</span><span>51° 23′ E</span><b>SAT / Δ</b></div>
+    </header>
+    {% include 'showcase/cases/_journey_hud.twig' %}
+    </div>
+    </section>
+
+    <section class="satellite-metrics" id="case-content" tabindex="-1">
+        <div class="wrap satellite-metrics__grid">
+            {% for stat in project.case_meta.stats %}
+            <article class="reveal"><span>{{ loop.index|stringformat('02d') }}</span><strong>{{ stat.value }}</strong><h2>{{ stat.label }}</h2><p>{{ stat.detail }}</p></article>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="satellite-architecture section">
+        <div class="wrap satellite-architecture__head">
+            <div><p class="eyebrow">ARCHITECTURE / SCA-NET</p><h2>{{ project.case_meta.blueprint_title }}</h2></div>
+            <p>{{ project.case_meta.blueprint_body }}</p>
+        </div>
+        <div class="wrap satellite-architecture__map reveal">
+            {% if project.cover_image %}
+            <img src="{{ project.cover_image.url }}" alt="{{ project.display_title }}" loading="lazy">
+            {% else %}
+            <img src="{{ static(project.case_meta.world_image) }}" alt="{{ project.display_title }}" loading="lazy">
+            {% endif %}
+            <div class="satellite-architecture__scan" aria-hidden="true"></div>
+            <div class="satellite-architecture__legend" aria-hidden="true"><span>DIFFERENCE</span><span>CONTEXT</span><span>OUTPUT</span></div>
+        </div>
+    </section>
+
+    <section class="satellite-story section">
+        <div class="wrap satellite-story__grid">
+            <aside>
+                <span>SCA / PAPER</span>
+                <strong>Δ</strong>
+                <p>{{ project.case_meta.takeaway }}</p>
+            </aside>
+            <div>
+                <p class="satellite-story__lead">{{ project.display_description|linebreaksbr }}</p>
+                {% include 'showcase/cases/_stack.twig' %}
+            </div>
+        </div>
+    </section>
+
+    <section class="satellite-layers section">
+        <div class="wrap satellite-layers__heading"><p class="eyebrow">MULTI-SCALE / LAYERS</p><h2>{{ project.case_meta.visual_title }}</h2></div>
+        <div class="satellite-layers__orbit wrap">
+            {% for item in project.case_meta.capabilities %}
+            <article class="reveal"><span>{{ loop.index|stringformat('02d') }}</span><h3>{{ item.title }}</h3><p>{{ item.body }}</p><i aria-hidden="true"></i></article>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="wrap satellite-gallery section">
+        {% include 'showcase/cases/_media.twig' %}
+    </section>
+    {% include 'showcase/cases/_next.twig' %}
+</article>

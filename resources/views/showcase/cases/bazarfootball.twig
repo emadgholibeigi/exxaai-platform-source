@@ -1,0 +1,77 @@
+<article class="case immersive-case football-case" style="--accent:{{ project.accent_color }}" data-next-case-url="{% if next_project %}/{{ lang }}/projects/{{ next_project.slug }}/{% endif %}" data-prev-case-url="{% if previous_project %}/{{ lang }}/projects/{{ previous_project.slug }}/{% endif %}">
+    <section class="case-journey case-journey--football" id="case-journey-{{ project.slug }}" data-case-journey data-journey-slug="{{ project.slug }}" aria-label="{{ project.display_title }}">
+    <div class="case-journey__sticky">
+    <header class="football-hero">
+        <img class="football-hero__world" src="{{ static(project.case_meta.world_image) }}" srcset="{{ static(project.case_meta.world_image_mobile) }} 768w, {{ static(project.case_meta.world_image) }} 1536w" sizes="100vw" alt="{{ project.display_title }}" fetchpriority="high">
+        <canvas class="case-webgl" data-three-scene="case" data-three-slug="{{ project.slug }}" data-three-tone="football" data-three-accent="{{ project.accent_color }}" aria-hidden="true"></canvas>
+        <div class="football-hero__floodlights" aria-hidden="true"><i></i><i></i></div>
+        <div class="football-hero__tunnel" aria-hidden="true"></div>
+        <div class="wrap football-hero__content">
+            <a class="experience-back" href="/{{ lang }}/#work">← {{ t.detail_back }}</a>
+            <p class="eyebrow">{{ project.case_meta.signal }}</p>
+            <h1>{{ project.display_title }}</h1>
+            <p>{{ project.display_summary }}</p>
+            {% if project.external_url %}<a class="football-hero__cta magnetic" href="{{ project.external_url }}" target="_blank" rel="noopener">{{ t.detail_visit }} <i>↗</i></a>{% endif %}
+        </div>
+        <div class="football-hero__score" aria-hidden="true"><span>MARKET</span><b>90:00</b><span>LIVE</span></div>
+    </header>
+    {% include 'showcase/cases/_journey_hud.twig' %}
+    </div>
+    </section>
+
+    <section class="football-market section" id="case-content" tabindex="-1">
+        <div class="wrap football-market__head">
+            <div><p class="eyebrow">PLAYER / STAFF / OPPORTUNITY</p><h2>{{ project.case_meta.blueprint_title }}</h2></div>
+            <p>{{ project.case_meta.blueprint_body }}</p>
+        </div>
+        <div class="football-market__stage wrap reveal">
+            <img src="{{ static(project.case_meta.secondary_image) }}" alt="{{ project.case_meta.visual_title }}" loading="lazy">
+            <div class="football-market__orbit" aria-hidden="true">
+                <i></i><i></i><i></i>
+                <span class="football-profile football-profile--a">FW</span>
+                <span class="football-profile football-profile--b">GK</span>
+                <span class="football-profile football-profile--c">COACH</span>
+                <span class="football-profile football-profile--d">MED</span>
+            </div>
+        </div>
+    </section>
+
+    <div class="football-roles" aria-hidden="true">
+        <div>
+            {% for word in project.case_meta.ambient %}<span>{{ word }} <i>✦</i></span>{% endfor %}
+            {% for word in project.case_meta.ambient %}<span>{{ word }} <i>✦</i></span>{% endfor %}
+        </div>
+    </div>
+
+    <section class="football-story section">
+        <div class="wrap football-story__grid">
+            <aside>
+                <span>BF / VERIFIED</span>
+                <div class="football-story__ball" aria-hidden="true"><i></i></div>
+                <h2>{{ project.case_meta.takeaway }}</h2>
+            </aside>
+            <div>
+                <p>{{ project.display_description|linebreaksbr }}</p>
+                {% include 'showcase/cases/_stack.twig' %}
+            </div>
+        </div>
+    </section>
+
+    <section class="football-proof">
+        <div class="wrap football-proof__grid">
+            {% for stat in project.case_meta.stats %}
+            <article class="reveal"><span>{{ loop.index|stringformat('02d') }}</span><strong>{{ stat.value }}</strong><h2>{{ stat.label }}</h2><p>{{ stat.detail }}</p></article>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="football-flow section">
+        <div class="wrap football-flow__head"><span>DISCOVER → VERIFY → NEGOTIATE</span><h2>{{ project.case_meta.visual_title }}</h2></div>
+        <div class="wrap football-flow__pitch">
+            {% for item in project.case_meta.capabilities %}
+            <article class="reveal"><span>{{ loop.index|stringformat('02d') }}</span><i aria-hidden="true"></i><h3>{{ item.title }}</h3><p>{{ item.body }}</p></article>
+            {% endfor %}
+        </div>
+    </section>
+    {% include 'showcase/cases/_next.twig' %}
+</article>

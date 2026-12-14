@@ -1,0 +1,1034 @@
+{
+  "traffic-sign-recognition": {
+    "fa": {
+      "signal": "ADAS / IRAN ROAD SIGNS",
+      "ambient": [
+        "NIGHT",
+        "RAIN",
+        "DUST",
+        "ATTENTION",
+        "CNN"
+      ],
+      "stats": [
+        {
+          "value": "ایران",
+          "label": "دامنه داده",
+          "detail": "تابلوهای بومی و شرایط واقعی جاده"
+        },
+        {
+          "value": "ADAS",
+          "label": "کاربرد",
+          "detail": "کمک راننده و خودروی هوشمند"
+        },
+        {
+          "value": "Robust",
+          "label": "تمرکز",
+          "detail": "پایداری در شب، باران، برف و تابلوهای مخدوش"
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "معماری تشخیص",
+          "body": "طراحی مسیر تشخیص تابلو با ترکیب CNN و Attention برای دریافت سیگنال‌های کوچک و پرنویز در تصویر جاده"
+        },
+        {
+          "title": "استراتژی داده",
+          "body": "طراحی Data Augmentation برای کمبود داده برچسب‌خورده و بازسازی سناریوهای سخت محیطی"
+        },
+        {
+          "title": "آماده‌سازی استقرار",
+          "body": "مشاوره فنی از تعریف مسئله تا ارزیابی، آموزش و آماده‌سازی برای مسیرهای ADAS"
+        }
+      ],
+      "blueprint_title": "وقتی تابلو کوچک است، خطا بزرگ می‌شود",
+      "blueprint_body": "پرونده TSR برای این ساخته شد که مدل در قاب‌های واقعی جاده، تابلوهای نیمه‌پنهان، مخدوش و کم‌نور را مثل یک سیگنال حیاتی ببیند. تجربه صفحه با ریتم جاده، scan line و ویدئوی واقعی پروژه ساخته شده است",
+      "takeaway": "از داده محدود تا سامانه قابل اتکا برای جاده‌های واقعی",
+      "symbol": "TSR",
+      "tone": "adas",
+      "template": "showcase/cases/traffic_sign.twig",
+      "world_image": "images/caseworlds/traffic-sign-recognition.webp",
+      "world_image_mobile": "images/caseworlds/mobile/traffic-sign-recognition.webp",
+      "secondary_image": "images/caseworlds/traffic-sign-recognition.webp",
+      "visual_title": "داشبورد ادراک جاده",
+      "visual_body": "قاب ثابت مثل دوربین خودرو می‌ماند؛ قاب متحرک تابلو، شب، باران و attention map را به ریتم جاده تبدیل می‌کند"
+    },
+    "en": {
+      "signal": "ADAS / IRAN ROAD SIGNS",
+      "ambient": [
+        "NIGHT",
+        "RAIN",
+        "DUST",
+        "ATTENTION",
+        "CNN"
+      ],
+      "stats": [
+        {
+          "value": "Iran",
+          "label": "Data domain",
+          "detail": "Local signs and real road conditions"
+        },
+        {
+          "value": "ADAS",
+          "label": "Use case",
+          "detail": "Driver assistance and smart mobility"
+        },
+        {
+          "value": "Robust",
+          "label": "Focus",
+          "detail": "Night, rain, snow, dust, and damaged signs"
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Recognition architecture",
+          "body": "A TSR pipeline combining CNN features and attention mechanisms to catch small, noisy road signals"
+        },
+        {
+          "title": "Data strategy",
+          "body": "Augmentation plans for scarce labelled data and harsh environmental scenarios"
+        },
+        {
+          "title": "Deployment readiness",
+          "body": "Technical consulting from problem framing to training, evaluation, and ADAS readiness"
+        }
+      ],
+      "blueprint_title": "When the sign is small, the cost of error is large",
+      "blueprint_body": "The TSR case is designed around real road frames, occluded signs, damaged panels, and low-light conditions. The page mirrors that mission with road rhythm, scan lines, and the actual project video",
+      "takeaway": "From limited data to a dependable perception layer for real roads",
+      "symbol": "TSR",
+      "tone": "adas",
+      "template": "showcase/cases/traffic_sign.twig",
+      "world_image": "images/caseworlds/traffic-sign-recognition.webp",
+      "world_image_mobile": "images/caseworlds/mobile/traffic-sign-recognition.webp",
+      "secondary_image": "images/caseworlds/traffic-sign-recognition.webp",
+      "visual_title": "Road perception dashboard",
+      "visual_body": "The still frame behaves like a vehicle camera; the motion frame turns signs, weather, and attention maps into road rhythm"
+    }
+  },
+  "sca-net-change-detection": {
+    "fa": {
+      "signal": "REMOTE SENSING / CHANGE DETECTION",
+      "ambient": [
+        "LEVIR-CD",
+        "LEVIR-MCI",
+        "SEGFORMER",
+        "TRANSFORMER",
+        "IOU"
+      ],
+      "stats": [
+        {
+          "value": "57%",
+          "label": "بهبود اشیای کوچک",
+          "detail": "طبق متن پروژه برای تغییرات کوچک"
+        },
+        {
+          "value": "F1 / IoU",
+          "label": "شاخص‌ها",
+          "detail": "گزارش عملکرد روی دیتاست‌های مرجع"
+        },
+        {
+          "value": "Siamese",
+          "label": "هسته",
+          "detail": "SegFormer-B1 با پردازش چندمقیاسی"
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Difference Pyramid Block",
+          "body": "تحلیل چندمقیاسی اختلاف‌ها برای جدا کردن تغییر واقعی از بافت، سایه و نویز تصویری"
+        },
+        {
+          "title": "Adaptive Multi-scale Processing",
+          "body": "تجمیع فضایی-متنی با Attention و Transformer برای افزایش دقت روی ساختمان و راه"
+        },
+        {
+          "title": "هزینه محاسباتی کنترل‌شده",
+          "body": "طراحی بر پایه Siamese SegFormer-B1 با توجه به دقت و بار پردازش"
+        }
+      ],
+      "blueprint_title": "تغییر کوچک، معماری بزرگ می‌خواهد",
+      "blueprint_body": "این صفحه مثل نقشه ماهواره‌ای رفتار می‌کند: معماری، نتیجه و لایه‌های تصمیم کنار هم قرار گرفته‌اند تا روشن شود چرا تشخیص تغییر ساختمان و جاده، فقط مقایسه دو تصویر نیست",
+      "takeaway": "یک پرونده پژوهشی با روایت محصولی، آماده برای ارائه حرفه‌ای",
+      "symbol": "SCA",
+      "tone": "satellite",
+      "template": "showcase/cases/sca_net.twig",
+      "world_image": "images/caseworlds/sca-net-change-detection.webp",
+      "world_image_mobile": "images/caseworlds/mobile/sca-net-change-detection.webp",
+      "secondary_image": "images/caseworlds/sca-net-change-detection.webp",
+      "visual_title": "نقشه تغییرات از بالا",
+      "visual_body": "تصویر ثابت دو زمانه است؛ تصویر متحرک بلوک‌های تغییر را مثل اسکن ماهواره‌ای روی زمین روشن می‌کند"
+    },
+    "en": {
+      "signal": "REMOTE SENSING / CHANGE DETECTION",
+      "ambient": [
+        "LEVIR-CD",
+        "LEVIR-MCI",
+        "SEGFORMER",
+        "TRANSFORMER",
+        "IOU"
+      ],
+      "stats": [
+        {
+          "value": "57%",
+          "label": "Small-object lift",
+          "detail": "Reported for small change detection"
+        },
+        {
+          "value": "F1 / IoU",
+          "label": "Metrics",
+          "detail": "Benchmarks on reference datasets"
+        },
+        {
+          "value": "Siamese",
+          "label": "Core",
+          "detail": "SegFormer-B1 with multi-scale processing"
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Difference Pyramid Block",
+          "body": "Multi-scale difference analysis to separate true change from texture, shadow, and sensor noise"
+        },
+        {
+          "title": "Adaptive Multi-scale Processing",
+          "body": "Spatial-contextual aggregation using attention and transformer mechanisms"
+        },
+        {
+          "title": "Controlled compute cost",
+          "body": "A Siamese SegFormer-B1 direction balancing accuracy and processing load"
+        }
+      ],
+      "blueprint_title": "Small changes need serious architecture",
+      "blueprint_body": "This case page behaves like a satellite map: architecture, results, and decision layers sit together to show why road and building change detection is more than comparing two images",
+      "takeaway": "A research case framed with product-grade presentation",
+      "symbol": "SCA",
+      "tone": "satellite",
+      "template": "showcase/cases/sca_net.twig",
+      "world_image": "images/caseworlds/sca-net-change-detection.webp",
+      "world_image_mobile": "images/caseworlds/mobile/sca-net-change-detection.webp",
+      "secondary_image": "images/caseworlds/sca-net-change-detection.webp",
+      "visual_title": "Change map from above",
+      "visual_body": "The still image shows two moments in time; the motion image scans land patches like a satellite change detector"
+    }
+  },
+  "stylegan-face-aging": {
+    "fa": {
+      "signal": "GENERATIVE IDENTITY / AGE SHIFT",
+      "ambient": [
+        "STYLEGAN",
+        "IDENTITY",
+        "ARTIFACT",
+        "REGRESSION",
+        "PROGRESSION"
+      ],
+      "stats": [
+        {
+          "value": "ID",
+          "label": "قید اصلی",
+          "detail": "حفظ هویت در تغییر سن"
+        },
+        {
+          "value": "GAN",
+          "label": "خانواده مدل",
+          "detail": "StyleGAN و مشتقات آن"
+        },
+        {
+          "value": "HQ",
+          "label": "تمرکز خروجی",
+          "detail": "کاهش آرتیفکت و افزایش کیفیت چهره"
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Age Progression / Regression",
+          "body": "طراحی مسیر تغییر سن چهره در دو جهت، با کنترل کیفیت خروجی و پایداری هویتی"
+        },
+        {
+          "title": "مشاوره معماری",
+          "body": "تحلیل معماری‌های مولد و انتخاب مسیر مناسب برای سامانه‌های حساس چهره‌نگاری"
+        },
+        {
+          "title": "بهبود آرتیفکت",
+          "body": "تنظیم مدل و خروجی برای کاهش شکست‌های بصری در نواحی حساس صورت"
+        }
+      ],
+      "blueprint_title": "چهره باید تغییر کند؛ هویت نباید گم شود",
+      "blueprint_body": "طراحی صفحه روی دوگانگی هویت و زمان ساخته شده: تصویر واقعی پروژه، لایه‌های scan، و کارت‌های کنترل کیفیت نشان می‌دهند که تغییر سن فقط افکت تصویری نیست؛ مسئله‌ای در مرز مدل مولد و اعتماد است",
+      "takeaway": "مدل مولد با تمرکز روی کنترل، کیفیت و حفظ هویت",
+      "symbol": "GAN",
+      "tone": "identity",
+      "template": "showcase/cases/face_aging.twig",
+      "world_image": "images/caseworlds/stylegan-face-aging.webp",
+      "world_image_mobile": "images/caseworlds/mobile/stylegan-face-aging.webp",
+      "secondary_image": "images/caseworlds/stylegan-face-aging.webp",
+      "visual_title": "تونل زمان هویت",
+      "visual_body": "چهره در مرکز ثابت می‌ماند؛ حلقه‌های متحرک سن را تغییر می‌دهند بدون آنکه هویت از قاب بیرون برود"
+    },
+    "en": {
+      "signal": "GENERATIVE IDENTITY / AGE SHIFT",
+      "ambient": [
+        "STYLEGAN",
+        "IDENTITY",
+        "ARTIFACT",
+        "REGRESSION",
+        "PROGRESSION"
+      ],
+      "stats": [
+        {
+          "value": "ID",
+          "label": "Main constraint",
+          "detail": "Identity preservation under age shift"
+        },
+        {
+          "value": "GAN",
+          "label": "Model family",
+          "detail": "StyleGAN and related architectures"
+        },
+        {
+          "value": "HQ",
+          "label": "Output focus",
+          "detail": "Artifact reduction and visual quality"
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Age progression / regression",
+          "body": "A bidirectional age-shift path with output quality and identity stability in focus"
+        },
+        {
+          "title": "Architecture consulting",
+          "body": "Evaluation of generative architectures for sensitive face-sketch and identity systems"
+        },
+        {
+          "title": "Artifact control",
+          "body": "Model and output tuning to reduce visual failures across sensitive face regions"
+        }
+      ],
+      "blueprint_title": "The face may change. The identity must not disappear",
+      "blueprint_body": "This page is built around the tension between identity and time: real project imagery, scan layers, and quality-control cards show that aging is not a visual trick; it is a trust problem inside generative AI",
+      "takeaway": "Generative modeling shaped around control, quality, and identity",
+      "symbol": "GAN",
+      "tone": "identity",
+      "template": "showcase/cases/face_aging.twig",
+      "world_image": "images/caseworlds/stylegan-face-aging.webp",
+      "world_image_mobile": "images/caseworlds/mobile/stylegan-face-aging.webp",
+      "secondary_image": "images/caseworlds/stylegan-face-aging.webp",
+      "visual_title": "Identity time tunnel",
+      "visual_body": "The face remains centered; moving rings shift age while identity stays inside the frame"
+    }
+  },
+  "ros-slam-navigation": {
+    "fa": {
+      "signal": "ROBOTICS / SLAM / NAVIGATION",
+      "ambient": [
+        "ROS",
+        "LIDAR",
+        "CAMERA",
+        "MAP",
+        "AUTONOMY"
+      ],
+      "stats": [
+        {
+          "value": "LiDAR + Cam",
+          "label": "حسگر",
+          "detail": "ادغام دیداری و فاصله‌سنجی"
+        },
+        {
+          "value": "SLAM",
+          "label": "هسته",
+          "detail": "نقشه‌سازی و موقعیت‌یابی هم‌زمان"
+        },
+        {
+          "value": "Low-touch",
+          "label": "هدف",
+          "detail": "کاهش نیاز به مداخله انسانی"
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "ادغام حسگر",
+          "body": "هم‌نشانی مسیر LiDAR و دوربین برای افزایش پایداری ناوبری در محیط‌های ناشناخته"
+        },
+        {
+          "title": "ساخت نقشه",
+          "body": "تولید نقشه محیط جدید و آماده‌سازی داده برای پایش هوشمند"
+        },
+        {
+          "title": "رفتار خودکار",
+          "body": "طراحی مسیر حرکت با حداقل مداخله و تمرکز روی کنترل خطا در فضای واقعی"
+        }
+      ],
+      "blueprint_title": "ربات وقتی ارزش دارد که محیط را بفهمد، نه فقط حرکت کند",
+      "blueprint_body": "صفحه با شبکه LiDAR و مسیرهای متحرک ساخته شده تا حس رباتی زنده را منتقل کند؛ پروژه‌ای در مرز نقشه‌سازی، ناوبری و پایش هوشمند",
+      "takeaway": "ناوبری ترکیبی برای رباتی که باید خودش جهان را بخواند",
+      "symbol": "ROS",
+      "tone": "robotics",
+      "template": "showcase/cases/ros_navigation.twig",
+      "world_image": "images/caseworlds/ros-slam-navigation.webp",
+      "world_image_mobile": "images/caseworlds/mobile/ros-slam-navigation.webp",
+      "secondary_image": "images/caseworlds/ros-slam-navigation.webp",
+      "visual_title": "میدان LiDAR و مسیر ربات",
+      "visual_body": "تصویر ثابت نقشه خام است؛ تصویر متحرک هم‌زمان localization، map و route را نشان می‌دهد"
+    },
+    "en": {
+      "signal": "ROBOTICS / SLAM / NAVIGATION",
+      "ambient": [
+        "ROS",
+        "LIDAR",
+        "CAMERA",
+        "MAP",
+        "AUTONOMY"
+      ],
+      "stats": [
+        {
+          "value": "LiDAR + Cam",
+          "label": "Sensors",
+          "detail": "Visual and distance sensing fusion"
+        },
+        {
+          "value": "SLAM",
+          "label": "Core",
+          "detail": "Simultaneous localization and mapping"
+        },
+        {
+          "value": "Low-touch",
+          "label": "Goal",
+          "detail": "Reduced need for human intervention"
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Sensor fusion",
+          "body": "LiDAR and camera paths aligned for steadier navigation in unknown spaces"
+        },
+        {
+          "title": "Map generation",
+          "body": "New-environment mapping and data preparation for intelligent monitoring"
+        },
+        {
+          "title": "Autonomous behavior",
+          "body": "Movement planning with low intervention and real-world error control in focus"
+        }
+      ],
+      "blueprint_title": "A robot earns trust by understanding space, not by moving through it",
+      "blueprint_body": "The page uses LiDAR grids and animated route signals to feel like a living robot stack: mapping, navigation, and intelligent monitoring in one case",
+      "takeaway": "Hybrid navigation for a robot that has to read the world by itself",
+      "symbol": "ROS",
+      "tone": "robotics",
+      "template": "showcase/cases/ros_navigation.twig",
+      "world_image": "images/caseworlds/ros-slam-navigation.webp",
+      "world_image_mobile": "images/caseworlds/mobile/ros-slam-navigation.webp",
+      "secondary_image": "images/caseworlds/ros-slam-navigation.webp",
+      "visual_title": "LiDAR field and robot route",
+      "visual_body": "The still image is a raw map; the motion image shows localization, mapping, and route planning together"
+    }
+  },
+  "speaker-recognition": {
+    "fa": {
+      "signal": "VOICE AI / TELEPHONY",
+      "ambient": [
+        "MFCC",
+        "EMBEDDING",
+        "CALL",
+        "VOICEPRINT",
+        "NOISE"
+      ],
+      "stats": [
+        {
+          "value": "Phone",
+          "label": "کانال",
+          "detail": "گفتار پشت خط تلفن"
+        },
+        {
+          "value": "Voiceprint",
+          "label": "هویت",
+          "detail": "الگوی صوتی گوینده"
+        },
+        {
+          "value": "Noise-aware",
+          "label": "تمرکز",
+          "detail": "پایداری روی سیگنال کم‌کیفیت"
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "پردازش گفتار",
+          "body": "طراحی مسیر استخراج ویژگی و مدل تشخیص برای صدای تلفنی با پهنای باند محدود"
+        },
+        {
+          "title": "مدیریت نویز",
+          "body": "توجه به افت کیفیت، قطع‌ووصلی و تغییرات کانال در سناریوی تماس واقعی"
+        },
+        {
+          "title": "تشخیص هویت صوتی",
+          "body": "تبدیل گفتار به بردارهای قابل مقایسه برای شناسایی گوینده"
+        }
+      ],
+      "blueprint_title": "در تماس تلفنی، داده کم است و نویز زیاد",
+      "blueprint_body": "طراحی صفحه مثل موج صوتی فشرده است: خط‌های سیگنال، کارت‌های فرکانسی و micro-interactionهایی که نشان می‌دهند تشخیص گوینده فقط شنیدن صدا نیست؛ استخراج هویت از آشوب است",
+      "takeaway": "تشخیص گوینده برای کانالی که همیشه تمیز نیست",
+      "symbol": "VOX",
+      "tone": "voice",
+      "template": "showcase/cases/speaker_voice.twig",
+      "world_image": "images/caseworlds/speaker-recognition.webp",
+      "world_image_mobile": "images/caseworlds/mobile/speaker-recognition.webp",
+      "secondary_image": "images/caseworlds/speaker-recognition.webp",
+      "visual_title": "اثر انگشت صوتی",
+      "visual_body": "قاب ثابت طیف صداست؛ قاب متحرک از نویز عبور می‌کند تا voiceprint گوینده را جدا کند"
+    },
+    "en": {
+      "signal": "VOICE AI / TELEPHONY",
+      "ambient": [
+        "MFCC",
+        "EMBEDDING",
+        "CALL",
+        "VOICEPRINT",
+        "NOISE"
+      ],
+      "stats": [
+        {
+          "value": "Phone",
+          "label": "Channel",
+          "detail": "Speech over telephone lines"
+        },
+        {
+          "value": "Voiceprint",
+          "label": "Identity",
+          "detail": "Speaker-specific acoustic pattern"
+        },
+        {
+          "value": "Noise-aware",
+          "label": "Focus",
+          "detail": "Stability on degraded signals"
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Speech processing",
+          "body": "Feature extraction and recognition modeling for bandwidth-limited telephone audio"
+        },
+        {
+          "title": "Noise handling",
+          "body": "Accounting for quality loss, dropouts, and channel shifts in real calls"
+        },
+        {
+          "title": "Voice identity",
+          "body": "Turning speech into comparable embeddings for speaker identification"
+        }
+      ],
+      "blueprint_title": "On a phone call, data is thin and noise is loud",
+      "blueprint_body": "The page behaves like compressed audio: signal lines, frequency cards, and micro-interactions show that speaker recognition is not hearing a voice; it is extracting identity from noise",
+      "takeaway": "Speaker recognition for a channel that is rarely clean",
+      "symbol": "VOX",
+      "tone": "voice",
+      "template": "showcase/cases/speaker_voice.twig",
+      "world_image": "images/caseworlds/speaker-recognition.webp",
+      "world_image_mobile": "images/caseworlds/mobile/speaker-recognition.webp",
+      "secondary_image": "images/caseworlds/speaker-recognition.webp",
+      "visual_title": "Voiceprint extraction",
+      "visual_body": "The still image is an audio spectrum; the motion image moves through noise to isolate the speaker voiceprint"
+    }
+  },
+  "medical-record-ai": {
+    "fa": {
+      "signal": "MEDICAL DATA / DECISION SUPPORT",
+      "ambient": [
+        "LLM",
+        "NLP",
+        "EHR",
+        "TRIAGE",
+        "DATA SCIENCE"
+      ],
+      "stats": [
+        {
+          "value": "Structured + Text",
+          "label": "داده",
+          "detail": "سوابق ساخت‌یافته و متن پزشکی"
+        },
+        {
+          "value": "LLM / NLP",
+          "label": "هوش",
+          "detail": "پردازش زبان پزشکی"
+        },
+        {
+          "value": "Clinical support",
+          "label": "کاربرد",
+          "detail": "کمک به تیم درمان، نه جایگزین پزشک"
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "معماری داده پزشکی",
+          "body": "طراحی خط لوله برای ترکیب رکوردهای ساخت‌یافته، یادداشت‌های متنی و ویژگی‌های بیمار"
+        },
+        {
+          "title": "تحلیل زبان پزشکی",
+          "body": "استفاده از NLP و LLM برای استخراج نشانه‌ها، خلاصه‌سازی و آماده‌سازی پیشنهادهای قابل بررسی"
+        },
+        {
+          "title": "مدیریت مسیر توسعه",
+          "body": "هدایت بخشی از تیم و هم‌راستا کردن Data Science، نرم‌افزار و نیاز عملیاتی تجهیزات پزشکی"
+        }
+      ],
+      "blueprint_title": "سوابق پزشکی داده نیستند؛ روایت‌های پراکنده‌اند",
+      "blueprint_body": "این صفحه با حس اتاق کنترل بالینی طراحی شده: داده‌های متنی، کارت‌های ریسک، و لایه توصیه که صریحا نقش پشتیبان تصمیم دارد و جایگزین قضاوت پزشک نیست",
+      "takeaway": "هوش مصنوعی برای مرتب کردن پیچیدگی، نه حذف مسئولیت انسانی",
+      "symbol": "MED",
+      "tone": "medical",
+      "template": "showcase/cases/medical_records.twig",
+      "world_image": "images/caseworlds/medical-record-ai.webp",
+      "world_image_mobile": "images/caseworlds/mobile/medical-record-ai.webp",
+      "secondary_image": "images/caseworlds/medical-record-ai.webp",
+      "visual_title": "اتاق کنترل بالینی",
+      "visual_body": "قاب ثابت پرونده بیمار را ساختارمند می‌کند؛ قاب متحرک متن، ریسک و توصیه قابل بررسی را کنار هم می‌آورد"
+    },
+    "en": {
+      "signal": "MEDICAL DATA / DECISION SUPPORT",
+      "ambient": [
+        "LLM",
+        "NLP",
+        "EHR",
+        "TRIAGE",
+        "DATA SCIENCE"
+      ],
+      "stats": [
+        {
+          "value": "Structured + Text",
+          "label": "Data",
+          "detail": "Records plus medical narratives"
+        },
+        {
+          "value": "LLM / NLP",
+          "label": "Intelligence",
+          "detail": "Medical language processing"
+        },
+        {
+          "value": "Clinical support",
+          "label": "Use case",
+          "detail": "For care teams, not a physician replacement"
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Medical data architecture",
+          "body": "A pipeline direction for combining structured records, notes, and patient features"
+        },
+        {
+          "title": "Medical language analysis",
+          "body": "NLP and LLM techniques for signal extraction, summarization, and reviewable recommendations"
+        },
+        {
+          "title": "Development leadership",
+          "body": "Guiding part of the team across data science, software, and medical-device operations"
+        }
+      ],
+      "blueprint_title": "Medical records are not data. They are scattered narratives",
+      "blueprint_body": "This page feels like a clinical control room: text data, risk cards, and a recommendation layer that clearly supports decision-making without replacing medical judgment",
+      "takeaway": "AI for organizing complexity, not removing human responsibility",
+      "symbol": "MED",
+      "tone": "medical",
+      "template": "showcase/cases/medical_records.twig",
+      "world_image": "images/caseworlds/medical-record-ai.webp",
+      "world_image_mobile": "images/caseworlds/mobile/medical-record-ai.webp",
+      "secondary_image": "images/caseworlds/medical-record-ai.webp",
+      "visual_title": "Clinical control room",
+      "visual_body": "The still image structures a patient record; the motion image aligns text, risk, and reviewable recommendation"
+    }
+  },
+  "face-attendance-access": {
+    "fa": {
+      "signal": "FACE RECOGNITION / ACCESS CONTROL",
+      "ambient": [
+        "ATTENDANCE",
+        "ACCESS",
+        "MINUTE",
+        "FACEPRINT",
+        "CONTROL"
+      ],
+      "stats": [
+        {
+          "value": "Minute",
+          "label": "محاسبه کارکرد",
+          "detail": "ثبت حضور با دقت دقیقه"
+        },
+        {
+          "value": "Face ID",
+          "label": "هویت",
+          "detail": "تشخیص چهره برای ورود و خروج"
+        },
+        {
+          "value": "Ops",
+          "label": "کاربرد",
+          "detail": "حضور و غیاب و کنترل تردد"
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "تشخیص چهره عملیاتی",
+          "body": "طراحی جریان ثبت ورود و خروج بر پایه هویت چهره و نیازهای منابع انسانی"
+        },
+        {
+          "title": "محاسبه کارکرد",
+          "body": "تبدیل رویدادهای ورود و خروج به زمان کارکرد قابل پیگیری تا سطح دقیقه"
+        },
+        {
+          "title": "کنترل تردد",
+          "body": "اتصال منطق شناسایی به سناریوهای مجوزدهی و پایش رفت‌وآمد"
+        }
+      ],
+      "blueprint_title": "ورود و خروج ساده است؛ اعتماد به ثبت آن ساده نیست",
+      "blueprint_body": "طراحی صفحه با گیت‌های نوری و کارت‌های هویت ساخته شده تا حس سیستم کنترل تردد را منتقل کند؛ جایی که چهره، زمان و مجوز باید هم‌زمان درست کار کنند",
+      "takeaway": "سیستم حضور و تردد با تمرکز روی دقت زمانی و هویت تصویری",
+      "symbol": "FACE",
+      "tone": "access",
+      "template": "showcase/cases/face_access.twig",
+      "world_image": "images/caseworlds/face-attendance-access.webp",
+      "world_image_mobile": "images/caseworlds/mobile/face-attendance-access.webp",
+      "secondary_image": "images/caseworlds/face-attendance-access.webp",
+      "visual_title": "گیت هویت و زمان",
+      "visual_body": "قاب ثابت کارت هویت تصویری است؛ قاب متحرک عبور، مجوز و محاسبه دقیقه‌ای را هم‌زمان نشان می‌دهد"
+    },
+    "en": {
+      "signal": "FACE RECOGNITION / ACCESS CONTROL",
+      "ambient": [
+        "ATTENDANCE",
+        "ACCESS",
+        "MINUTE",
+        "FACEPRINT",
+        "CONTROL"
+      ],
+      "stats": [
+        {
+          "value": "Minute",
+          "label": "Work time",
+          "detail": "Attendance tracked at minute precision"
+        },
+        {
+          "value": "Face ID",
+          "label": "Identity",
+          "detail": "Face recognition for entry and exit"
+        },
+        {
+          "value": "Ops",
+          "label": "Use case",
+          "detail": "Attendance and access control"
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Operational face recognition",
+          "body": "Entry and exit flow design around face identity and HR needs"
+        },
+        {
+          "title": "Work-time calculation",
+          "body": "Turning movement events into traceable work-time records down to minutes"
+        },
+        {
+          "title": "Access control",
+          "body": "Connecting recognition logic to authorization and traffic monitoring scenarios"
+        }
+      ],
+      "blueprint_title": "Clocking in is simple. Trusting the record is not",
+      "blueprint_body": "The page uses light gates and identity cards to express an access-control system where face, time, and permission must work together",
+      "takeaway": "Attendance and access with time precision and visual identity in focus",
+      "symbol": "FACE",
+      "tone": "access",
+      "template": "showcase/cases/face_access.twig",
+      "world_image": "images/caseworlds/face-attendance-access.webp",
+      "world_image_mobile": "images/caseworlds/mobile/face-attendance-access.webp",
+      "secondary_image": "images/caseworlds/face-attendance-access.webp",
+      "visual_title": "Identity and time gate",
+      "visual_body": "The still image is a visual identity card; the motion image shows entry, permission, and minute-level time tracking"
+    }
+  },
+  "bazarfootball": {
+    "fa": {
+      "signal": "FOOTBALL / FUTSAL / VERIFIED MARKETPLACE",
+      "ambient": [
+        "PLAYER",
+        "COACH",
+        "SCOUT",
+        "TRANSFER",
+        "VERIFIED"
+      ],
+      "stats": [
+        {
+          "value": "۵ مسیر",
+          "label": "جامعه حرفه‌ای",
+          "detail": "بازیکن، فنی، پزشکی، اجرایی و رسانه"
+        },
+        {
+          "value": "OTP + ID",
+          "label": "اعتماد",
+          "detail": "پروفایل نقش‌محور و احراز هویت"
+        },
+        {
+          "value": "Private",
+          "label": "مذاکره",
+          "detail": "درخواست محرمانه برای شروع گفت‌وگو"
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "بازار نقش‌محور",
+          "body": "طراحی taxonomy برای بازیکن و استعداد تا سرمربی، آنالیزور، پزشک، فیزیوتراپ، مدیر و استعدادیاب"
+        },
+        {
+          "title": "اعتماد پیش از مذاکره",
+          "body": "جریان ثبت‌نام، مدارک، ویدئوی معرفی، تیک تأیید و کنترل دسترسی برای کاهش اصطکاک در همکاری حرفه‌ای"
+        },
+        {
+          "title": "چرخه کامل فرصت",
+          "body": "آگهی، جست‌وجوی دقیق، علاقه‌مندی، درخواست مذاکره، نظر کارشناس، تست حضوری، اعلان و میز کار"
+        }
+      ],
+      "blueprint_title": "فوتبال فقط زمین بازی نیست؛ شبکه‌ای از فرصت، اعتماد و مذاکره است",
+      "blueprint_body": "بازار فوتبال یک فروشگاه ساده نیست. معماری آن برای اتصال کنترل‌شده افراد حرفه‌ای فوتبال و فوتسال ساخته شد؛ جایی که نقش، سابقه، احراز هویت و مسیر مذاکره از خود آگهی مهم‌ترند",
+      "takeaway": "زیرساخت جذب و همکاری برای اکوسیستم حرفه‌ای فوتبال و فوتسال",
+      "symbol": "BF",
+      "tone": "football",
+      "template": "showcase/cases/bazarfootball.twig",
+      "world_image": "images/caseworlds/bazarfootball.webp",
+      "world_image_mobile": "images/caseworlds/mobile/bazarfootball.webp",
+      "secondary_image": "images/projects/bazarfootball-market.webp",
+      "visual_title": "استادیومِ بازار نقل‌وانتقال",
+      "visual_body": "بازیکن، مربی، کادر پزشکی و اجرایی روی یک زمین مشترک دیده می‌شوند؛ هر مسیر نور، یک جست‌وجو، درخواست مذاکره یا فرصت همکاری است"
+    },
+    "en": {
+      "signal": "FOOTBALL / FUTSAL / VERIFIED MARKETPLACE",
+      "ambient": [
+        "PLAYER",
+        "COACH",
+        "SCOUT",
+        "TRANSFER",
+        "VERIFIED"
+      ],
+      "stats": [
+        {
+          "value": "5 paths",
+          "label": "Professional network",
+          "detail": "Players, technical, medical, executive, and media roles"
+        },
+        {
+          "value": "OTP + ID",
+          "label": "Trust",
+          "detail": "Role-aware profiles and identity verification"
+        },
+        {
+          "value": "Private",
+          "label": "Negotiation",
+          "detail": "Confidential requests to start a conversation"
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Role-aware marketplace",
+          "body": "A taxonomy spanning players and prospects through coaches, analysts, medical staff, executives, and scouts"
+        },
+        {
+          "title": "Trust before negotiation",
+          "body": "Registration, documentation, introduction video, verification, and access controls designed to reduce professional friction"
+        },
+        {
+          "title": "Full opportunity cycle",
+          "body": "Listings, precise search, favorites, negotiation requests, expert review, in-person trials, notifications, and workbench flows"
+        }
+      ],
+      "blueprint_title": "Football is more than the pitch. It is a network of opportunity, trust, and negotiation",
+      "blueprint_body": "BazarFootball is not a simple store. It was architected as a controlled connection layer for the football and futsal ecosystem, where role, history, verification, and negotiation matter as much as the listing itself",
+      "takeaway": "Recruitment and collaboration infrastructure for professional football and futsal",
+      "symbol": "BF",
+      "tone": "football",
+      "template": "showcase/cases/bazarfootball.twig",
+      "world_image": "images/caseworlds/bazarfootball.webp",
+      "world_image_mobile": "images/caseworlds/mobile/bazarfootball.webp",
+      "secondary_image": "images/projects/bazarfootball-market.webp",
+      "visual_title": "The transfer-market stadium",
+      "visual_body": "Players, coaches, medical staff, and executives share one field; every light path represents discovery, a negotiation request, or a new opportunity"
+    }
+  },
+  "anesthesia-assistant": {
+    "fa": {
+      "signal": "ANESTHESIA / SPECIALIST DECISION SUPPORT",
+      "ambient": [
+        "PRE-OP",
+        "AIRWAY",
+        "VENTILATION",
+        "VITALS",
+        "RECOVERY"
+      ],
+      "stats": [
+        {
+          "value": "Pre-op",
+          "label": "پیش از بیهوشی",
+          "detail": "مرور ساختارمند پرونده و ریسک‌ها"
+        },
+        {
+          "value": "Live OR",
+          "label": "حین عمل",
+          "detail": "سازمان‌دهی علائم، رویدادها و چک‌ها"
+        },
+        {
+          "value": "Recovery",
+          "label": "تحویل",
+          "detail": "جمع‌بندی قابل پیگیری برای ریکاوری"
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Briefing پیش از عمل",
+          "body": "سازمان‌دهی سوابق، داروها، حساسیت‌ها، ارزیابی راه هوایی و چک‌های لازم در یک نمای مرورپذیر"
+        },
+        {
+          "title": "همراهی در اتاق عمل",
+          "body": "قرار دادن تهویه، دارو، timeline رویداد و سیگنال‌های مانیتورینگ در یک جریان متمرکز برای متخصص"
+        },
+        {
+          "title": "تحویل و مستندسازی",
+          "body": "ساخت خلاصه مرحله‌ای برای انتقال به ریکاوری و ثبت رویدادها، بدون جایگزین کردن قضاوت پزشک"
+        }
+      ],
+      "blueprint_title": "در بیهوشی، اطلاعات باید پیش از آن‌که اضطراری شوند کنار هم قرار بگیرند",
+      "blueprint_body": "این تجربه مثل یک کابین آرام و دقیق طراحی شده است: از pre-op briefing وارد مسیر راه هوایی می‌شویم، از کنار تهویه و علائم حیاتی عبور می‌کنیم و در recovery به یک تحویل ساختارمند می‌رسیم. دستیار، پشتیبان متخصص است؛ نه تصمیم‌گیر مستقل",
+      "takeaway": "دستیار تخصصی برای نظم دادن به جریان بیهوشی و تمرکز بیشتر متخصص",
+      "symbol": "ASA",
+      "tone": "anesthesia",
+      "template": "showcase/cases/anesthesia_assistant.twig",
+      "world_image": "images/caseworlds/anesthesia-assistant.webp",
+      "world_image_mobile": "images/caseworlds/mobile/anesthesia-assistant.webp",
+      "secondary_image": "images/projects/anesthesia-airway.webp",
+      "visual_title": "کابین هوشمند بیهوشی",
+      "visual_body": "پرونده پیش از عمل، راه هوایی، دارو، تهویه و علائم حیاتی در یک جریان آرام و قابل بررسی کنار متخصص قرار می‌گیرند"
+    },
+    "en": {
+      "signal": "ANESTHESIA / SPECIALIST DECISION SUPPORT",
+      "ambient": [
+        "PRE-OP",
+        "AIRWAY",
+        "VENTILATION",
+        "VITALS",
+        "RECOVERY"
+      ],
+      "stats": [
+        {
+          "value": "Pre-op",
+          "label": "Before anesthesia",
+          "detail": "Structured review of context and risks"
+        },
+        {
+          "value": "Live OR",
+          "label": "In theatre",
+          "detail": "Signals, events, and checks in one flow"
+        },
+        {
+          "value": "Recovery",
+          "label": "Handover",
+          "detail": "A traceable summary for recovery"
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Pre-op briefing",
+          "body": "Organizing history, medications, allergies, airway assessment, and required checks into a reviewable specialist view"
+        },
+        {
+          "title": "Operating-room companion",
+          "body": "Bringing ventilation, medication, event timeline, and monitoring signals into one focused workflow beside the specialist"
+        },
+        {
+          "title": "Handover and documentation",
+          "body": "Producing a staged recovery handover and event record without replacing clinical judgment"
+        }
+      ],
+      "blueprint_title": "In anesthesia, information must converge before it becomes urgent",
+      "blueprint_body": "This experience behaves like a calm, precise cockpit: pre-op briefing leads into the airway, ventilation and vital signals, then resolves into a structured recovery handover. The assistant supports the specialist; it does not act as an autonomous clinician",
+      "takeaway": "Specialist assistance for a clearer anesthesia workflow and stronger focus",
+      "symbol": "ASA",
+      "tone": "anesthesia",
+      "template": "showcase/cases/anesthesia_assistant.twig",
+      "world_image": "images/caseworlds/anesthesia-assistant.webp",
+      "world_image_mobile": "images/caseworlds/mobile/anesthesia-assistant.webp",
+      "secondary_image": "images/projects/anesthesia-airway.webp",
+      "visual_title": "Intelligent anesthesia cockpit",
+      "visual_body": "Pre-op context, airway, medication, ventilation, and vital signals form one calm, reviewable workflow beside the specialist"
+    }
+  },
+  "default": {
+    "fa": {
+      "symbol": "X",
+      "tone": "default",
+      "template": "showcase/cases/default.twig",
+      "world_image": "images/caseworlds/exxa-hero-world.webp",
+      "world_image_mobile": "images/caseworlds/mobile/exxa-hero-world.webp",
+      "secondary_image": "images/caseworlds/exxa-hero-world.webp",
+      "visual_title": "",
+      "visual_body": ""
+    },
+    "en": {
+      "symbol": "X",
+      "tone": "default",
+      "template": "showcase/cases/default.twig",
+      "world_image": "images/caseworlds/exxa-hero-world.webp",
+      "world_image_mobile": "images/caseworlds/mobile/exxa-hero-world.webp",
+      "secondary_image": "images/caseworlds/exxa-hero-world.webp",
+      "visual_title": "",
+      "visual_body": ""
+    }
+  },
+  "exxa-biz": {
+      "fa": {
+        "signal": "EXXA BIZ / BUSINESS OPERATIONS",
+        "ambient": ["SALES", "INVENTORY", "FINANCE", "TEAM"],
+        "blueprint_title": "یک تجربهٔ هماهنگ برای کارهای هر روز",
+        "capabilities": [
+          {
+            "title": "مدیریت فروش",
+            "body": "ثبت و پیگیری جریان‌های فروش در کنار اطلاعاتی که برای ادامهٔ کار نیاز دارید."
+          },
+          {
+            "title": "نظم عملیاتی",
+            "body": "دیدی روشن‌تر به موجودی و کارهای روزمره، برای تصمیم‌گیری با اطمینان بیشتر."
+          },
+          {
+            "title": "هماهنگی تیم",
+            "body": "همراهی اعضای کسب‌وکار در یک تجربهٔ یکپارچه و قابل پیگیری."
+          }
+        ],
+        "symbol": "BIZ",
+        "tone": "business",
+        "template": "showcase/cases/exxa_biz.twig",
+        "world_image": "images/caseworlds/exxa-hero-world.webp",
+        "world_image_mobile": "images/caseworlds/exxa-hero-world.webp",
+        "takeaway": "مدیریت روزانه، با تمرکز بر وضوح و پیوستگی.",
+        "visual_title": "EXXA BIZ",
+        "visual_body": "یک تجربهٔ یکپارچه برای همراهی با کسب‌وکارهای کوچک"
+      },
+      "en": {
+        "signal": "EXXA BIZ / BUSINESS OPERATIONS",
+        "ambient": ["SALES", "INVENTORY", "FINANCE", "TEAM"],
+        "blueprint_title": "One connected experience for everyday work",
+        "capabilities": [
+          {
+            "title": "Sales management",
+            "body": "Keep sales activity and the information needed for the next step in one clear view."
+          },
+          {
+            "title": "Operational clarity",
+            "body": "A clearer view of inventory and daily work to support more confident decisions."
+          },
+          {
+            "title": "Team coordination",
+            "body": "Bring business teams together in one coherent, easy-to-follow experience."
+          }
+        ],
+        "symbol": "BIZ",
+        "tone": "business",
+        "template": "showcase/cases/exxa_biz.twig",
+        "world_image": "images/caseworlds/exxa-hero-world.webp",
+        "world_image_mobile": "images/caseworlds/exxa-hero-world.webp",
+        "takeaway": "Everyday management shaped around clarity and continuity.",
+        "visual_title": "EXXA BIZ",
+        "visual_body": "A connected experience for small businesses"
+      }
+  }
+}
