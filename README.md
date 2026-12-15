@@ -8,6 +8,18 @@ A bilingual (Persian/English) portfolio and project showcase built with Laravel,
 - Admin application source for managing site content and inquiries. No production account or access data is included.
 - Laravel application structure, migrations, frontend assets, and selected tests.
 
+## Website screenshots
+
+The following captures show pages from the live bilingual website. The website address is intentionally not listed here.
+
+### English homepage
+
+![English homepage](screenshots/site/homepage-en.png)
+
+### Persian project page
+
+![Persian EXXA Biz project page](screenshots/site/exxa-biz-fa.png)
+
 ## Local development
 
 Requirements: PHP 8.3+, Composer, and the PHP extensions required by Laravel.
