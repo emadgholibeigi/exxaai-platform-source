@@ -31,7 +31,7 @@
             <article class="game-card" style="--game-accent:{{ game.accent_color|default('#9EFFA1') }}">
                 <div class="game-card__visual">
                     {% if game.image %}
-                    <img src="{{ static(game.image) }}" alt="" loading="lazy" decoding="async">
+                    <img src="{{ static(game.image) }}" alt="{{ game.display_image_alt }}" loading="lazy" decoding="async">
                     {% else %}
                     <div class="game-card__placeholder" aria-hidden="true"><span>EXXA</span><b>{{ game.slug|upper }}</b><i></i></div>
                     {% endif %}
@@ -51,6 +51,9 @@
                     <div class="game-card__actions">
                         {% if game.store_url %}
                         <a class="game-card__download" href="{{ game.store_url }}" target="_blank" rel="noopener noreferrer"><span>{{ t.games_download }}</span><i aria-hidden="true">↗</i></a>
+                        {% endif %}
+                        {% if game.source_url %}
+                        <a class="game-card__contact" href="{{ game.source_url }}" target="_blank" rel="noopener noreferrer"><span>{{ t.games_source }}</span><i aria-hidden="true">↗</i></a>
                         {% endif %}
                         <a class="game-card__contact" href="/{{ lang }}/#contact"><span>{{ t.games_contact_cta }}</span><i aria-hidden="true">↗</i></a>
                     </div>

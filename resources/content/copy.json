@@ -139,6 +139,7 @@
     "games_contact": "گفت‌وگو دربارهٔ بازی",
     "games_download": "دریافت از کافه‌بازار",
     "games_contact_cta": "درخواست اطلاعات بیشتر",
+    "games_source": "exxaai-platform-source",
     "games_coming_soon": "معرفی تکمیلی به‌زودی",
     "games_footer": "بازی‌های تازهٔ پوشهٔ Exxa games در انتشار بعدی به این مجموعه اضافه می‌شوند."
   },
@@ -282,6 +283,7 @@
     "games_contact": "Talk about this game",
     "games_download": "Get it on Cafe Bazaar",
     "games_contact_cta": "Ask for more information",
+    "games_source": "exxaai-platform-source",
     "games_coming_soon": "More details coming soon",
     "games_footer": "New folders inside Exxa games are added to this collection on the next release."
   }

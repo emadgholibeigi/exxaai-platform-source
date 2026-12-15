@@ -79,7 +79,7 @@ final class Showcase
         $games = json_decode(file_get_contents(resource_path('content/games.json')), true, 512, JSON_THROW_ON_ERROR);
 
         return array_map(function (array $game) use ($lang) {
-            foreach (['title', 'kicker', 'description', 'platform'] as $field) {
+            foreach (['title', 'kicker', 'description', 'platform', 'image_alt'] as $field) {
                 $game['display_'.$field] = self::clean($game[$field.'_'.$lang] ?? '');
             }
             $game['display_features'] = self::clean($game['features_'.$lang] ?? []);

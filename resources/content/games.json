@@ -20,7 +20,10 @@
       "Persian interface and fully offline play",
       "Short rounds with results and a final leaderboard"
     ],
-    "image": "images/games/rango-icon-512.png",
+    "image": "images/games/rango-color-workshop.png",
+    "image_alt_fa": "کارگاه رنگ رنگو با قوطی رنگ آبی و پنج مخزن رنگ‌دانه",
+    "image_alt_en": "Rango color workshop with a blue paint can and five pigment dispensers",
+    "source_url": "https://github.com/emadgholibeigi/exxaai-platform-source",
     "store_url": "https://cafebazaar.ir/app/ir.exxastudio.color_game"
   }
 ]
