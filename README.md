@@ -10,15 +10,11 @@ A bilingual (Persian/English) portfolio and project showcase built with Laravel,
 
 ## Website screenshots
 
-The following captures show pages from the live bilingual website. The website address is intentionally not listed here.
+The capture below shows the English homepage of the live bilingual website. The website address is intentionally not listed here.
 
 ### English homepage
 
 ![English homepage](screenshots/site/homepage-en.png)
-
-### Persian project page
-
-![Persian EXXA Biz project page](screenshots/site/exxa-biz-fa.png)
 
 ## Local development
 
